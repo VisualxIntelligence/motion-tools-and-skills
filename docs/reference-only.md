@@ -6,7 +6,7 @@ These are the useful things found while surveying the source repos ([`../SOURCES
 
 To unlock any item, open an issue on the upstream repo asking the author to add a licence (MIT or Apache-2.0).
 
-Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14) and 26 November 2026 (section 21). PDoomVideo was rechecked on 21 October: same commit, still no licence.
+Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21) and 29 November 2026 (section 22). PDoomVideo was rechecked on 21 October: same commit, still no licence.
 
 ---
 
@@ -317,3 +317,16 @@ From the 26 November 2026 survey of 33 repos (SOURCES.md rows 129–141). What w
 | [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) | Being rewritten; the usable version is `opencut-classic` | The rewrite promises an MCP server, headless rendering and an editor API. Watch |
 | [obsidianmd/jsoncanvas](https://github.com/obsidianmd/jsoncanvas) | A file-format spec | JSON Canvas 1.0 (MIT): a shot list or storyboard exported as `.canvas` opens as a board in Obsidian |
 | [kepano/kepano-obsidian](https://github.com/kepano/kepano-obsidian), [obsidian-releases](https://github.com/obsidianmd/obsidian-releases), [obsidian-sample-plugin](https://github.com/obsidianmd/obsidian-sample-plugin), [obsidian-minimal](https://github.com/kepano/obsidian-minimal), [40-questions](https://github.com/kepano/40-questions) | Not motion tools (40-questions also has no licence) | This repo is plain Markdown with relative links, so it opens as an Obsidian vault as it is |
+
+## 22. Fifteenth survey: reviewed, not copied
+
+From the 29 November 2026 survey of four repos (SOURCES.md rows 142–145). What was kept is in `skills/blender-art-direction/`, `skills/threejs-vfx-kit/`, `tools/vocal-scene-cuts/` and `tools/v2/`.
+
+| Item | Why not added | Worth knowing |
+|---|---|---|
+| [arjun988/blender-skills](https://github.com/arjun988/blender-skills): modelling and production skills (`hard-surface`, `vehicle-artist`, `character-artist`, `retopology`, `uv-workflow`, `rigging`, `geometry-nodes`…) | Overlap `blender-agent-skills`, which has tested scripts for the same jobs | `vehicle-artist` and `hard-surface` have useful shape-language checklists (silhouette tiers, panel breaks before greebles) if a film needs a hero vehicle or machine |
+| arjun988: game delivery and genre skills (export to Unity/Unreal/Godot, LODs, collision, 13 genres, console eras) | Game work, not film | `unreal-export` matches our Unreal route; EL4CTEO's `blender-export-pipelines` covers it with scripts |
+| arjun988: styles built around specific games (`horror-style`, `indie-horror-aesthetics`, `psx-horror-style`, `lowpoly-style`, `voxel-style`, `hd-2d-style`, `liminal-space-style` and the horror sub-packs) | Each is written as "make it look like game X", which we avoid for the same reason as huashu's art-style cards (section 20) | The generic parts (fog density, limited palettes, affine texture wobble, VHS noise) are in `analog-found-footage-horror`, which was kept |
+| [animede/h3-creator-studio](https://github.com/animede/h3-creator-studio) app, engines and MCP server | An app you install (about 175 GB of models), not a tool to vendor; MiniMax-H3 weights need a commercial licence above US$20 M revenue | Its `mvscript.py` holds the official six-section H3 Ref2VA prompt formatter and lip-sync enforcement; `mvclip.py` snaps scene plans to the frame grid and pads short clips by cloning the last frame; `upscale.py` runs SeedVR2 in RAM-sized pieces (a 30 s 4× upscale fell from 88 GB to about 18 GB). All Apache-2.0 if we need them later |
+| [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills): director, gameplay systems, UI, debug, QA and release, and the 3D, image and audio generators | Game-specific, or already covered (`mesh-pipeline` for Tripo, ElevenLabs through its connector) | `threejs-qa-release`'s canvas inspector (blank-canvas and pixel metrics, per-viewport captures from a manifest) and its seeded `setState` test hooks are a good pattern for any three.js film's QA |
+| [agentnativeinc/v2](https://github.com/agentnativeinc/v2) | A program; installs from a signed release | Its `docs/decisions.md` is a clear record of how to version media next to git (content store by sha256, a racy-clean hash cache, refusal instead of silent overwrite), worth reading before building anything similar |

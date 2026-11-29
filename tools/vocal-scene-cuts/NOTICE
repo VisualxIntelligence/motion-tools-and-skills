@@ -1,0 +1,24 @@
+vocal-scene-cuts (in motion-tools-and-skills)
+
+scene_cuts.py and separate.py come from YUZU Creator Studio
+(repository: https://github.com/animede/h3-creator-studio, commit 8105cfd,
+files studio/mvtools/analyze.py and studio/mvtools/separate.py).
+Copyright 2026 YUZUKI (github: animede).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream's own NOTICE says these two files were ported from
+Minimax-H3-lipsync-mv (https://github.com/animede/Minimax-H3-lipsync-mv),
+Copyright 2026 YUZUKI, Apache-2.0, and modified there: made standalone
+scripts with one JSON line as the result; separate.py also writes the
+accompaniment and prints progress lines; analyze.py never moves the first
+and last boundaries, falls back to an even split when no path exists, and
+detects instrumental songs (has_vocals).
+
+Modified in this copy (29 November 2026): analyze.py renamed scene_cuts.py;
+comments, docstrings, help text and error messages translated from Japanese
+to English; the install hints name pip instead of the studio's setup. The
+code is otherwise unchanged (checked by comparing the two files' syntax
+trees with every string replaced).
+
+Demucs, PyTorch, librosa, numpy and soundfile are not included. Install them
+under their own licences (MIT, BSD-3-Clause, ISC, BSD-3-Clause, BSD-3-Clause).
