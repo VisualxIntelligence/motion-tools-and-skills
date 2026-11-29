@@ -35,6 +35,7 @@ Copy or symlink each folder separately, `dimensional-drawing/` and `dimensional-
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** the headless adapter's `package.json` raises `playwright` to `^1.55.1` (earlier versions have one advisory).
 - **Copied unchanged:** both skill folders and `LICENSE`.
 - **README** kept as `UPSTREAM-README.md`, its images and film pointed at upstream's copies (pinned to the commit) and its examples link fixed for this folder.
 - **Left out:** `assets/` (18 MB of README GIFs, stills and the reference MP4).

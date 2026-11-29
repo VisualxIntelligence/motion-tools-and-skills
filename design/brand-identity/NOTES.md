@@ -31,6 +31,7 @@ Copy or symlink this folder to `~/.claude/skills/brand-identity/`. Upstream also
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `requirements.txt` raises the floor to `fonttools[woff]>=4.60.2` (4.50–4.60.1 have two advisories).
 - **Copied unchanged:** the whole skill folder (scripts, references, templates, the font catalogue, which is metadata only, the colour library, evals); from the repo root `THIRD_PARTY_NOTICES.md`, `TRADEMARKS.md` and `requirements.txt`.
 - **README** kept as `UPSTREAM-README.md`, its images and the Korean translation link pointed at upstream (pinned to the commit).
 - **Left out:** `docs/` (images, architecture and testing notes), `tests/`, the repo-level `tools/` and `evals/`, and `translations/` (Korean).

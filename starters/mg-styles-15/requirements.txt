@@ -8,8 +8,8 @@ pyloudnorm==0.2.0
 matplotlib==3.9.1
 librosa==0.11.0
 # 生成素材的脚本：tools/、assets/prep*.py、work/prep*.py、blender/make_letters.py
-pillow==12.3.0
-fonttools==4.53.1
+pillow==13.0.0
+fonttools==4.60.2
 scikit-image==0.26.0
 opencv-python==5.0.0.93
-rembg==2.0.78
+rembg==2.0.88

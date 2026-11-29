@@ -60,5 +60,6 @@ To use this copy as a plain skill instead, copy or symlink this folder to `~/.cl
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `scripts/requirements.txt` now asks for `Pillow>=13,<14` (was `>=11,<13`, which capped it below the only release that fixes Pillow's 62 open advisories). Pillow 13 needs Python 3.11+. Not run with it here.
 - Flattened: upstream keeps the skill under `.claude/skills/motion-graphics-music-video/`; here the skill's files are at the top of this folder.
 - Not copied: the plugin manifest (`.claude-plugin/`), tests (`spec/`), `docs/icon-generation.md`, `scripts/Gemfile.lock` and `scripts/package-lock.json`.

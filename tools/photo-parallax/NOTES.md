@@ -97,3 +97,7 @@ Bugs the tests found, and the fixes now in the code:
 ## Where DINOv3 fits
 
 DINOv3 is the image backbone inside Depth Pro 2, and in many recent segmenters and trackers. You don't need it to use this tool. Use it directly when you want **features** rather than a finished answer: finding the same object across shots, clustering a photo archive by look, or training a small head for your own segmentation or depth task. Its repository has hub loaders (`hubconf.py`) and notebooks for foreground segmentation, dense matching, segmentation tracking and PCA views of the features. The weights are gated (request access on Hugging Face). Its licence forbids ITAR-controlled uses and end uses barred by trade controls, including military, nuclear, espionage and weapons work. Read it before any defence or security-related client job.
+
+## Dependency updates
+
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** the template's `package.json` raises `playwright` to `^1.55.1` (earlier versions have one advisory).

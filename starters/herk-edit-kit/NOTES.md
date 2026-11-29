@@ -53,6 +53,7 @@ npm run demo && cd video-projects/demo && npx hyperframes preview
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `package-lock.json` refreshed with `npm audit fix` (lockfile only, no `package.json` change): hono 4.13.23, @hono/node-server 2.1.11, adm-zip 0.6.1, sharp 0.35.6, puppeteer-core 25.19.0, source-map-js 1.2.4, zod 4.6.7 (only inside other packages; the kit's code does not use it). `npm audit`: 8 advisories (6 high) → **0**.
 - **Copied:** nine skills into `.claude/skills/` (above), `style-library/`, `style-templates/`, `scripts/`, `tests/`, `docs/*.md`, `examples/editing`, `examples/short-form`, `examples/starter`, `MOTION_PHILOSOPHY.md`, `AGENTS.md`, `CLAUDE.md`, `THIRD_PARTY_NOTICES.md`, `licenses/`, `LICENSE`, `package.json`, `package-lock.json`.
 - **Left out:**
   - The bundled HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `gsap`), the legacy `short-form-video` and `website-to-hyperframes`.

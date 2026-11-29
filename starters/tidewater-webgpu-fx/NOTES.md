@@ -42,3 +42,7 @@ A WebGPU browser (Chrome or Edge) or Node with `webgpu` ^0.6.1; Vite for the ups
 ## Not copied
 
 Gameplay (`src/game/`, `src/audio/`, `src/ui/` and others), volumetric clouds (`src/sky/Clouds.js`, `SkyProClouds.js`), surf and wake simulations (`ShoreWaves.js`, `Breakers.js`, `WakeSim.js`), and about 100 MB of assets in `public/`. Those modules are worth reading upstream.
+
+## Dependency updates
+
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `package.json` raises `vite` to `^8.3.3` (8.3.0–8.3.2 have six dev-server advisories).

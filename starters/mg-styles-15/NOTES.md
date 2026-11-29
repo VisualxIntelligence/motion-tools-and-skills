@@ -73,3 +73,8 @@ To make a new film: open an agent in an empty folder, paste a prompt from `promp
 ## What was left out
 
 Media and binary assets: the films (`videos/`), the showcase site (`site/`, `index.html`), shared textures and the HDRI (`assets/`, CC0), the font files (their list is in `assets/fonts/README.md`), the VCSL instrument samples (CC0; rebuilt by `fetch_missing_samples.py`, see *How to use it*), and the image and mesh assets inside the demos (the photos and cut-outs in 05, 06, 18 and 19; the glyph meshes in 04). Demos that need them say so in their code; fetch them from upstream. Code, prompts and data files are complete.
+
+## Dependency updates
+
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `requirements.txt` pins `pillow==13.0.0` (was 12.3.0: 62 advisories), `fonttools==4.60.2` (was 4.53.1) and `rembg==2.0.88` (was 2.0.78; 2.0.82–2.0.85 would refuse Pillow 13). The full set resolves on Python 3.11 and 3.12. Not run here: render one style that uses `rembg` before relying on it.
+- **Pre-existing, unchanged:** `matplotlib==3.9.1` was yanked from PyPI and has no Windows wheels, so `pip install -r requirements.txt` on Windows tries to build it from source. On the workstation, use 3.9.2 or later, or install under WSL2.

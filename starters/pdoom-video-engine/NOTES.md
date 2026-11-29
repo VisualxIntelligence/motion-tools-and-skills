@@ -38,4 +38,4 @@ bun, Google Chrome (driven through playwright-core), ffmpeg with libx264. Upstre
 
 ## Changes from upstream
 
-None to the copied files. Left out: `src/scenes/`, `src/timeline.ts`, `public/` (fonts and plate stills), `plates.json`, `bun.lock`, and `docs/TREATMENT.md` (the treatment quotes the lyrics; see [`../../docs/reference-only.md`](../../docs/reference-only.md#5-pdoom-video--third-party-song-material)).
+One, to `package.json`: `vite` raised to `^8.3.3` for security (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13); 8.3.0–8.3.2 have six dev-server advisories). Nothing else in the copied files. Left out: `src/scenes/`, `src/timeline.ts`, `public/` (fonts and plate stills), `plates.json`, `bun.lock`, and `docs/TREATMENT.md` (the treatment quotes the lyrics; see [`../../docs/reference-only.md`](../../docs/reference-only.md#5-pdoom-video--third-party-song-material)).

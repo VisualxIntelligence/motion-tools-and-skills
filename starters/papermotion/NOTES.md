@@ -45,4 +45,4 @@ Node 22.18+ (TypeScript scripts run natively), pnpm, ffmpeg, a Chromium for play
 
 ## Changes from upstream
 
-None to the copied files. Left out: `pnpm-lock.yaml`, the CI workflows and `.agents/skills/` (the same skill for other agents). Note that several example films (`examples/`) star the Clawd character, Anthropic's mascot: fine for study, but use your own character for anything published.
+One, to `package.json`: `vite` raised to `^8.3.3` for security (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13); 8.3.0–8.3.2 have six dev-server advisories). Nothing else in the copied files. Left out: `pnpm-lock.yaml`, the CI workflows and `.agents/skills/` (the same skill for other agents). Note that several example films (`examples/`) star the Clawd character, Anthropic's mascot: fine for study, but use your own character for anything published.
