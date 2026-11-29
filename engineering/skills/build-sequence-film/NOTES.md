@@ -48,3 +48,7 @@ Node 20+, ffmpeg on the PATH, and Chromium for Playwright (`npx playwright insta
 - **A neighbourhood or site context.** Add context meshes to the GLB with names containing "context" and give them `fade` at t = 0, or add them in `film.js`.
 - **Labels per phase** ("Structure", "Envelope"). Draw them over the canvas in `renderFrame(t)` from the timeline's stage spans.
 - **A different look.** Edit `CFG` (paper, ink, shade) and the light at the top of `film.js`.
+
+## Dependency updates
+
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** the template's `package.json` raises `playwright` to `^1.55.1` (earlier versions have one advisory).

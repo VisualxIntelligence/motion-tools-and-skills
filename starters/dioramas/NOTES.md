@@ -102,6 +102,7 @@ That costs about US$0.10 per image and US$1.20 per textured model (upstream's fi
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `package.json` raises `vite` to `^8.3.3` (8.3.0–8.3.2 have six dev-server advisories).
 - **Removed.** The showcase index page (`index.html` and `src/index/`). `vite.config.js` now builds only `examples/*`.
 - **Path fixes in `docs/ENGINE.md`.** Every `pages/` became `examples/`, the folder's real name. It still mentions `assets/src/` (the raw generated images, not shipped upstream either) and `shots/` (created by the QA scripts).
 - **Added.** `scripts/render-video.mjs` (with `--scale` and `--clip` since 4 Nov 2026), `scripts/capture/virtual-time.js` and the `render` npm script.

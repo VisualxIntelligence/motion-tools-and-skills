@@ -24,7 +24,7 @@
 
 ## Requirements
 
-Node 22+, ffmpeg, Python 3 and Chrome or Chromium. `bash scripts/setup.sh` runs `npm ci` (HyperFrames 0.6.91 and GSAP 3.15.0), vendors GSAP into `assets/vendor/gsap/`, checks for Chrome and does a warm-up render. Iconify cliparts are fetched at authoring time by `scripts/fetch_clipart.mjs` into your project, each under its own set's licence (attribution is yours to keep; see `references/concept-illustrations.md`).
+Node 22+, ffmpeg, Python 3 and Chrome or Chromium. `bash scripts/setup.sh` runs `npm ci` (HyperFrames 0.9.106 since 29 Nov 2026, was 0.6.91; and GSAP 3.15.0), vendors GSAP into `assets/vendor/gsap/`, checks for Chrome and does a warm-up render. Iconify cliparts are fetched at authoring time by `scripts/fetch_clipart.mjs` into your project, each under its own set's licence (attribution is yours to keep; see `references/concept-illustrations.md`).
 
 ## Using it
 
@@ -47,6 +47,7 @@ Then ask Claude Code: *"animate this architecture diagram"*, *"animated sequence
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `hyperframes` 0.6.91 → **0.9.106** in `package.json`, and `package-lock.json` regenerated (`npm audit fix`, lockfile only). `npm audit` went from 20 advisories (17 high: hono, adm-zip, sharp, zod, nanoid, postcss, basic-ftp, ip-address, puppeteer, and `extract-zip`, which has no fix of its own and is no longer installed) to **0**. The CLI commands the skill uses (`render`, `snapshot`, `lint`, `preview`, `--format`, `--fps`, `--quality`) are still in 0.9.106, but `references/hyperframes-rendering.md` was verified against 0.6.91: **render one example before relying on it.**
 - **Copied:** `SKILL.md`, `agents/`, `assets/` (fonts, themes, template, gallery, icons, vendored GSAP), `references/`, `scripts/`, `licenses/`, `LICENSE`, `NOTICE`, `package.json`, `package-lock.json`, and the source of the seven examples (`index.html`, `theme.css`, cliparts, the narration SRT). Unchanged.
 - **Left out:** rendered media (`examples/*/renders/`, the example narration WAV, `docs/media/`, about 27 MB) and the README.
 - **Added:** this `NOTES.md`.

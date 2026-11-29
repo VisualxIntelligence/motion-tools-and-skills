@@ -52,7 +52,7 @@ Price the take with `estimate_video_cost` before sending, and get a yes for that
 
 - **Node 22.12+** and **ffmpeg** for the engine (`cd engine/cinematic && npm install`, then `tools/render-pill.sh CAM06-Orbit` → a 7 s, 24 fps, 1280 × 534 clip in `.work/out/pill/`). Remotion downloads a headless Chrome on the first render.
 - **The rig GLBs are not in this repo** (16 MB). Copy `engine/cinematic/public/kit/UAL1_Standard.glb` and `UAL2_Standard.glb` from upstream at `602aa23` (CC0, Quaternius Universal Animation Library) and check them with `sha256sum -c SHA256SUMS` in that folder. The pin stand-in needs them; the capsule may not.
-- **Python 3** with numpy and Pillow for `tools/seedance/`; mediapipe (Python 3.10) and Whisper for the optional face and speech checks.
+- **Python 3** with numpy and Pillow for `tools/seedance/`; mediapipe and Whisper for the optional face and speech checks (Python 3.11 or 3.12 since the Pillow 13 update).
 - A Higgsfield or Tein account to generate.
 
 ## Licences and cautions
@@ -64,6 +64,7 @@ Price the take with `estimate_video_cost` before sending, and get a yes for that
 
 ## Changes from upstream
 
+- **Security update (29 Nov 2026, [issue #13](https://github.com/VisualxIntelligence/motion-tools-and-skills/issues/13)):** `tools/seedance/requirements.txt` pins `Pillow==13.0.0` (was 10.4.0, which has 85 known advisories). **Pillow 13 needs Python 3.11 or newer**, so the Python 3.10 environment upstream tested no longer works; use 3.11 or 3.12 (numpy 1.26.4 has no wheels past 3.12). With `requirements-optional.txt`'s mediapipe 0.10.21 it resolves on 3.11 and 3.12; the QA scripts were not run with it.
 - **Copied.** All code, templates (`template.ts`, prompts, `sent.json`, READMEs), the engine source and tools, the skill, `docs/` text, `tools/`, `answers/`, `environments/*.json`, the Quaternius licence and checksums.
 - **Left out (689 MB → 13 MB).** Every video, GIF and picture: the 137 `pill.mp4` and `preview.gif` files, sketch sheets, `docs/assets/`, the 24 environment pictures, `gallery/`, `build-report.json`, and the two rig GLBs. Links in the copied READMEs to those files are broken here; clone upstream or download the v0.1.0 release (`camera-control-results.zip`) to see them. `tools/render-pill.sh` rebuilds any pill clip.
 - **Not tested here.** The render, the QA scripts and a Seedance send. The sandbox would not run the downloaded engine. Render CAM06-Orbit on the workstation first.
