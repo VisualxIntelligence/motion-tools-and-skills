@@ -11,14 +11,14 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 ## Start here
 
 1. **Read [`docs/techniques.md`](docs/techniques.md).** It distils the shared method behind all of these projects into working rules for our stack.
-2. **Pick a skill** from the tables below and install it (see [Using a skill](#using-a-skill)).
+2. **Pick a skill** from the tables below, or from [`docs/choosing-a-skill.md`](docs/choosing-a-skill.md) (one default per job, and a starter set), and install it (see [Using a skill](#using-a-skill)).
 3. **Check [`docs/reference-only.md`](docs/reference-only.md)** before reusing anything that isn't here: it lists useful material that could not be copied, and why.
 
 ## What's inside
 
 | Folder | Holds |
 |---|---|
-| [`skills/`](skills/README.md) | 39 Claude Code skills that make films |
+| [`skills/`](skills/README.md) | 41 Claude Code skills that make films |
 | [`design/`](design/README.md) | Brand, type, palette and design-system skills: where a film's look comes from |
 | [`engineering/`](engineering/README.md) | Buildings as the subject: AEC films and models for MAKEENA |
 | [`tools/`](tools/README.md) | Render, check, edit and finish: scripts, and notes for apps and MCP servers |
@@ -54,7 +54,9 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`video-production-skills`](skills/video-production-skills/NOTES.md) | Eleven editorial skills: evidence-linked script, shot plan, explainer-motion brief, voice and caption sync, cover, release QA |
 | [`lower-thirds`](skills/lower-thirds/NOTES.md) | Transparent lower thirds as ProRes 4444 / VP9 alpha, with alpha and title-safe checks |
 | [`social-media-research`](skills/social-media-research/NOTES.md) | Research before production: outlier posts, trends, transcripts, comments and competitor teardowns across TikTok, Instagram, YouTube, LinkedIn and X (ScrapeCreators API key) |
-| [`vox-director`](skills/vox-director/NOTES.md) | **New.** Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
+| [`cinematic-video`](skills/cinematic-video/NOTES.md) | **New.** Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
+| [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | **New.** motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
+| [`vox-director`](skills/vox-director/NOTES.md) | Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
 
 ### Music videos and painted or styled films
 
@@ -88,9 +90,9 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`hyperframes-motion-reel`](skills/hyperframes-motion-reel/NOTES.md) | Beat-locked reels in HyperFrames, with HyperFrames' rules and pitfalls |
 | [`awwwards-motion-study`](skills/awwwards-motion-study/NOTES.md) | Learn a reference's motion from frames: record a motion-through pass, tile per element, write a motion inventory, rebuild, re-record and compare |
 | [`color-grade`](skills/color-grade/NOTES.md) | Measured `.cube` LUTs for Resolve or Premiere: fix a cast or exposure, fit a whole clip, match one shot to another (Rec.709 only) |
-| [`ffmpeg-skill`](skills/ffmpeg-skill/NOTES.md) | **New.** Finishing and delivery: 41 checked FFmpeg scripts (cut by words, reframe to 9:16 or 1:1, captions, loudness, LinkedIn/Reels/Shorts/X templates, platform checks) that verify their own output |
-| [`slack-gif-creator`](skills/slack-gif-creator/NOTES.md) | **New.** Small animated GIFs and stickers drawn in Python, with 20 eases and size validators (Anthropic) |
-| [`algorithmic-art`](skills/algorithmic-art/NOTES.md) | **New.** Seeded p5.js generative art that starts from a written "algorithmic philosophy", with a seed-and-slider viewer (Anthropic) |
+| [`ffmpeg-skill`](skills/ffmpeg-skill/NOTES.md) | Finishing and delivery: 41 checked FFmpeg scripts (cut by words, reframe to 9:16 or 1:1, captions, loudness, LinkedIn/Reels/Shorts/X templates, platform checks) that verify their own output |
+| [`slack-gif-creator`](skills/slack-gif-creator/NOTES.md) | Small animated GIFs and stickers drawn in Python, with 20 eases and size validators (Anthropic) |
+| [`algorithmic-art`](skills/algorithmic-art/NOTES.md) | Seeded p5.js generative art that starts from a written "algorithmic philosophy", with a seed-and-slider viewer (Anthropic) |
 
 ## [`design/`](design/README.md) — brand, type and design systems
 
@@ -142,8 +144,8 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`kdenlive-mcp/`](tools/kdenlive-mcp/NOTES.md): a headless agent editor that assembles a timeline, renders with output checks and exports OTIO for Resolve.
 - [`open-fusion-mcp/`](tools/open-fusion-mcp/NOTES.md): editable Fusion node graphs in Resolve built by an agent; macOS only for now.
 - [`effectcraft/`](tools/effectcraft/NOTES.md): an open After Effects-style compositor with an MCP server; alpha, watch.
-- [`capcut-cli/`](tools/capcut-cli/NOTES.md): **new.** Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
-- [`flue/`](tools/flue/NOTES.md): **new.** A shell bridge into Premiere Pro, Photoshop, Illustrator, Audition and other apps' own scripting, where no MCP exists.
+- [`capcut-cli/`](tools/capcut-cli/NOTES.md): Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
+- [`flue/`](tools/flue/NOTES.md): A shell bridge into Premiere Pro, Photoshop, Illustrator, Audition and other apps' own scripting, where no MCP exists.
 
 ### 3D, depth and camera
 
@@ -159,7 +161,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - A commercial-safe path is marked.
 - [`depth-anything/`](tools/depth-anything/NOTES.md): depth from one photo for parallax and single-image meshes, with the commercially licensed checkpoints named.
 - [`threejs-addons/`](tools/threejs-addons/NOTES.md): three.quarks particles (with a seeding recipe for frame-exact renders), pmndrs/postprocessing, Tweakpane, and Rapier physics stepped one frame at a time.
-- [`blender-kiln/`](tools/blender-kiln/NOTES.md): **new.** Text or a photo → a clean, measured 3D prop through Blender MCP, textured from CC0 scans, with a licence log per asset; `/kiln optimize` for generated GLBs.
+- [`blender-kiln/`](tools/blender-kiln/NOTES.md): Text or a photo → a clean, measured 3D prop through Blender MCP, textured from CC0 scans, with a licence log per asset; `/kiln optimize` for generated GLBs.
 - [`skills/3d-product/references/dsh-blender-modeling/`](skills/3d-product/references/dsh-blender-modeling/NOTES.md): Blender modelling pitfalls, numeric gates, Blender 5.2 API breaks, three-view calibration, verifier checklist.
 
 ### Other engines and generators
@@ -168,7 +170,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`raea/`](tools/raea/NOTES.md): notes for raea, React + TypeScript video, motion graphics and 3D rendered on your own GPU (a possible fifth stack beside Remotion and HyperFrames); FSL licence, young on Windows.
 - [`tdmcp/`](tools/tdmcp/NOTES.md): Derivative's official TouchDesigner MCP and skills, for generative and audio-reactive visuals; setup and licence tiers.
 - [`manim/`](tools/manim/NOTES.md): maths and diagram explainers in the 3Blue1Brown manner.
-- [`motion-ai-kit/`](tools/motion-ai-kit/NOTES.md): **new.** Motion's agent kit: current Motion docs, best practices, and real springs as CSS `linear()` easings.
+- [`motion-ai-kit/`](tools/motion-ai-kit/NOTES.md): Motion's agent kit: current Motion docs, best practices, and real springs as CSS `linear()` easings.
 - [`anidoodle/`](tools/anidoodle/NOTES.md): hand-drawn art as code in 32 styles, from stills to scored films (a plugin).
 - [`tegaki/`](tools/tegaki/NOTES.md): handwriting animation from any font, Arabic joining included (tested), frame-exact with controlled time.
 - [`comfyui-piflow/`](tools/comfyui-piflow/NOTES.md): MiniMax H3 video with audio in 2–4 steps in ComfyUI, with the workflows for our 4090 and 3090.
@@ -190,7 +192,9 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
   - 4 styles, MP4 or transparent ProRes.
   - Batch-rendered from a plan built from the script.
 - [`herk-edit-kit/`](starters/herk-edit-kit/NOTES.md): an AI editor for talking-head footage: silence and mistake cutting, storytelling, motion-graphic beats, reels, 406 card drafts and a measured editing playbook.
-- [`ambient-loops/`](starters/ambient-loops/NOTES.md): **new.** Twenty slow CSS-animated SVG backdrops (risograph dawn, pen-plotter tide, LED departure board, cut-paper garden…) rendered to seamless, frame-exact MP4 loops at any aspect, for plates behind quotes, lower thirds and audiograms. Renderer tested.
+- [`escapement/`](starters/escapement/NOTES.md): **new.** A whole 36 s cinematic 3D short made by Claude Code driving Blender from Python: per-act agents and a director pass, a GPU-locked render queue, an exposure check on every still, and the edit, grade and mix in code.
+- [`marketing-videos/`](starters/marketing-videos/NOTES.md): **new.** A Remotion project for launch films that mix code with AI footage, with its own skills: measure a reference film frame by frame, Higgsfield B-roll behind a stills-first gate, a real 3D device on screen, a three-layer audio stack.
+- [`ambient-loops/`](starters/ambient-loops/NOTES.md): Twenty slow CSS-animated SVG backdrops (risograph dawn, pen-plotter tide, LED departure board, cut-paper garden…) rendered to seamless, frame-exact MP4 loops at any aspect, for plates behind quotes, lower thirds and audiograms. Renderer tested.
 - Pointers to the kinetic-reel, painted-cartoon, web-intro and p5-overlay templates inside the skills.
 
 ## [`prompts/`](prompts/README.md) — prompts and briefs
@@ -221,11 +225,12 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
   - Twelve rules that hold across all of them.
 - [`guides/launch-film-grammar/`](docs/guides/launch-film-grammar/NOTES.md): launch films decided in order with numbers from 47 measured films (registers, structure, type, cuts, sound, review), a sound guide and a film measurer.
 - [`guides/lemo-opuscar/`](docs/guides/lemo-opuscar/NOTES.md): directing and pipeline guides for code-made films, and how to make a style your own.
-- [`guides/molecular-animation/`](docs/guides/molecular-animation/NOTES.md): **new.** Principles for explainers that are honest and beautiful at once: one causal idea, evidence shown on screen (measured vs illustrative), velocity continuity, review on consecutive frames; from a Blender science-film pipeline.
+- [`guides/molecular-animation/`](docs/guides/molecular-animation/NOTES.md): Principles for explainers that are honest and beautiful at once: one causal idea, evidence shown on screen (measured vs illustrative), velocity continuity, review on consecutive frames; from a Blender science-film pipeline.
 
 **Working with Claude Code**
 
-- [`guides/claude-code-workflow/`](docs/guides/claude-code-workflow/NOTES.md): **new.** What to install around the film skills: credit tracking (ccusage, session-report, a status line), current library docs (context7), a browser MCP, a look-dev playground, and Claude on this repo's pull requests.
+- [`choosing-a-skill.md`](docs/choosing-a-skill.md): **new.** One default skill per job, which overlapping skills to use instead and when, the five Blender topic pairs, and a 12-skill starter set for `~/.claude/skills/`.
+- [`guides/claude-code-workflow/`](docs/guides/claude-code-workflow/NOTES.md): What to install around the film skills: credit tracking (ccusage, session-report, a status line), current library docs (context7), a browser MCP, a look-dev playground, and Claude on this repo's pull requests.
 
 **3D and research**
 
@@ -267,6 +272,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 14 | 26 Nov | Seedance camera control from code, the DaVinci Resolve MCP, auto-editor (tested), a guide to HyperFrames' official skills, Arabic voice-over through Chatterbox, yt-dlp, the Flexoki palette and social-media research skills |
 | 15 | 29 Nov | Blender art direction (37 skills and a reference-matching loop), a three.js VFX kit and scorecard, a tested song-to-scene cutter for AI music videos, and notes for v2 video version control and YUZU Creator Studio |
 | 16 | 1 Dec | An FFmpeg finishing-and-delivery skill, a Vox-style collage explainer skill, Anthropic's GIF and generative-art skills, twenty ambient backdrops with a tested loop renderer, honest-explainer principles; notes for CapCut drafts, Flue (Premiere and Photoshop scripting), blender-kiln, Motion's AI kit, Rapier physics and the Claude Code add-ons worth installing |
+| 17 | 1 Dec | A sourced-documentary skill with a layout probe, the every-frame-is-code long-form kit, a code-plus-AI-footage launch starter, the ESCAPEMENT Blender film as a starter, and a page for choosing between overlapping skills |
 
 ## Licences
 
