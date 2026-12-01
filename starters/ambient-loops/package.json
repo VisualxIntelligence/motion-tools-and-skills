@@ -1,0 +1,12 @@
+{
+  "name": "ambient-loops",
+  "private": true,
+  "type": "module",
+  "description": "Twenty CSS-animated SVG scenes rendered to seamless, frame-exact MP4 loops",
+  "scripts": {
+    "list": "node --experimental-strip-types render-loop.mjs --list",
+    "render": "node --experimental-strip-types render-loop.mjs"
+  },
+  "engines": { "node": ">=22.6" },
+  "dependencies": { "playwright-core": "^1.65.1" }
+}

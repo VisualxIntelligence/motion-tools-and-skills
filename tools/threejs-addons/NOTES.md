@@ -67,4 +67,22 @@ pane.on("change", () => redraw());
 
 **Keep it out of renders.** Create the pane only when the page is opened for preview (for example behind `?tune`), never in the headless render. Freeze the final values in code. A live panel in a render page is a determinism leak.
 
+## react-three-rapier: physics in an R3F film
+
+**Source:** [pmndrs/react-three-rapier](https://github.com/pmndrs/react-three-rapier) @ `ae5c3fe` (3 Nov 2025). MIT, © 2022 Poimandres. Added 1 December 2026 (sixteenth survey).
+
+Rapier rigid-body physics as React Three Fiber components (`<Physics>`, `<RigidBody>`, colliders, joints): a tower of letters that topples, coins pouring onto a chart, debris in a collapse. Rapier gives the same result for the same inputs and the same step size, which is what a frame-exact render needs, but only if the film owns the clock:
+
+```tsx
+<Physics paused timeStep="vary">…</Physics>
+// in the frame-render function, from frame 0 every time:
+const { step } = useRapier()
+for (let f = lastFrame + 1; f <= frame; f++) step(1 / FPS)   // exactly one world step per call
+```
+
+- **Why `"vary"` here.** With a fixed `timeStep`, `step(dt)` feeds an accumulator (`acc += dt; while (acc >= timeStep) …`), and floating-point drift can make a call take zero steps or two. With `"vary"`, each call sets `world.timestep = dt` and steps once (read in `src/components/Physics.tsx`). The readme's warning about `"vary"` is about feeding it real, uneven frame times from the render loop; `paused` stops that loop, so every step is exactly `1/FPS`.
+- **Step from frame 0 in order.** A seek backwards means rebuilding the world and replaying the steps, so render frames sequentially (or bake positions to JSON first and play the baked track in the film).
+- **No R3F in the film?** Use `@dimforge/rapier3d-compat` directly with plain three.js: set `world.timestep = 1 / FPS` once and call `world.step()` once per frame.
+- The last release is from November 2025; it is stable rather than actively developed.
+
 **Not tested here.** Facts are from the source at the commits named.
