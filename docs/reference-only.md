@@ -6,7 +6,7 @@ These are the useful things found while surveying the source repos ([`../SOURCES
 
 To unlock any item, open an issue on the upstream repo asking the author to add a licence (MIT or Apache-2.0).
 
-Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21) and 29 November 2026 (section 22). PDoomVideo was rechecked on 21 October: same commit, still no licence.
+Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22) and 1 December 2026 (section 23). PDoomVideo was rechecked on 21 October: same commit, still no licence.
 
 ---
 
@@ -330,3 +330,43 @@ From the 29 November 2026 survey of four repos (SOURCES.md rows 142–145). What
 | [animede/h3-creator-studio](https://github.com/animede/h3-creator-studio) app, engines and MCP server | An app you install (about 175 GB of models), not a tool to vendor; MiniMax-H3 weights need a commercial licence above US$20 M revenue | Its `mvscript.py` holds the official six-section H3 Ref2VA prompt formatter and lip-sync enforcement; `mvclip.py` snaps scene plans to the frame grid and pads short clips by cloning the last frame; `upscale.py` runs SeedVR2 in RAM-sized pieces (a 30 s 4× upscale fell from 88 GB to about 18 GB). All Apache-2.0 if we need them later |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills): director, gameplay systems, UI, debug, QA and release, and the 3D, image and audio generators | Game-specific, or already covered (`mesh-pipeline` for Tripo, ElevenLabs through its connector) | `threejs-qa-release`'s canvas inspector (blank-canvas and pixel metrics, per-viewport captures from a manifest) and its seeded `setState` test hooks are a good pattern for any three.js film's QA |
 | [agentnativeinc/v2](https://github.com/agentnativeinc/v2) | A program; installs from a signed release | Its `docs/decisions.md` is a clear record of how to version media next to git (content store by sha256, a racy-clean hash cache, refusal instead of silent overwrite), worth reading before building anything similar |
+
+## 23. Sixteenth survey: reviewed, not copied
+
+From the 1 December 2026 survey of three lists: 25 "free GitHub repos for Claude Code", a 20-repo "motion studio" list (13 Nov 2026), and two repos already in this collection (v2, social-media-research). Rows 146–163 of SOURCES.md. What was kept is in `skills/ffmpeg-skill/`, `skills/vox-director/`, `skills/slack-gif-creator/`, `skills/algorithmic-art/`, `starters/ambient-loops/`, `docs/guides/molecular-animation/`, `docs/guides/claude-code-workflow/`, notes in `tools/capcut-cli/`, `tools/flue/`, `tools/blender-kiln/`, `tools/motion-ai-kit/`, and a react-three-rapier section in `tools/threejs-addons/`.
+
+**The Claude Code list (software tools)**
+
+| Item | Why not added | Worth knowing |
+|---|---|---|
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | The app we already use | Its plugins now live in `anthropics/claude-plugins-official` (below) |
+| [anthropics/skills](https://github.com/anthropics/skills): `docx`, `pdf`, `pptx`, `xlsx`, `frontend-design`, `canvas-design`, `theme-factory`, `web-artifacts-builder`, `skill-creator` and the rest | Already installed on the account as the `anthropic-skills` plugin; `brand-guidelines` is Anthropic's own brand | Only `algorithmic-art` and `slack-gif-creator` were missing; both are copied |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official): the nine interactive `theme-examples` scenes, and the language-server, review, security and SDK plugins | The interactive scenes are shaders in the Claude Code mod language and only run in the desktop app; the rest is software tooling | `session-report` and `playground` are recommended in `docs/guides/claude-code-workflow/`; `ralph-loop` (re-run one prompt until a goal is met) could drive a render-check-fix loop, but it burns credits fast |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | API recipes (tool use, RAG, vision, agents); nothing for films | `multimodal/best_practices_for_vision.ipynb` and `crop_tool.ipynb` show how to send frames and close crops to Claude for review through the API |
+| [obra/superpowers](https://github.com/obra/superpowers) | A software method (brainstorm, plan, test first, subagents per task) as skills | Its `brainstorming` skill (ask what is missing, write a short design doc, get it approved, then plan) is a good pattern for a film brief |
+| [SuperClaude-Org/SuperClaude_Framework](https://github.com/SuperClaude-Org/SuperClaude_Framework) | 30 slash commands and personas for software work; large context cost | — |
+| [github/spec-kit](https://github.com/github/spec-kit) | Spec-driven software development | — |
+| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | A catalogue installed with `npx`; most of it is software. Its video skills: `remotion` (the installed Remotion plugin is newer), `manim` (see `tools/manim/`), `motion-canvas` (the library was left out in section 21), `sora` (OpenAI's API, not our stack); its `ffmpeg-clip-team` and `podcast-creator-team` agents overlap `skills/ffmpeg-skill/` | It led us to `kajisho5/ffmpeg-skill`, which is copied from upstream |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | A list (CC BY-NC-ND 4.0), so nothing from it is copied | It led us to vox-director, Flue, capcut-cli, blender-kiln and Molecular Animation. Not yet reviewed: `EthanY33/atelier` (eight design skills from one `brand.json`) and `bitjaru/styleseed` (a design-judgement engine) |
+| [wshobson/agents](https://github.com/wshobson/agents) | Software plugins and agents | — |
+| [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) | 161+ software subagents | Its one film agent, `motion-director`, is a 22-line summary of `TheOnlyFusionCube/claude-motion`, which is already `skills/claude-motion/` |
+| [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | Agent-swarm orchestration with its own consoles and memory; heavy for our needs | — |
+| [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | AGPL-3.0; parallel Claude sessions in tmux and git worktrees | Our skills already split renders across processes; useful only for running several separate films at once |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Memory across sessions; the Claude app's memory and this project's docs already do this | It compresses session logs with extra Claude calls, which costs credits |
+| [oraios/serena](https://github.com/oraios/serena) | Code navigation through language servers, for large codebases | — |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Reference MCP servers (filesystem, git, fetch, memory); Claude Code has these built in | — |
+| [nizos/tdd-guard](https://github.com/nizos/tdd-guard) | Forces test-first software development | — |
+| [musistudio/claude-code-router](https://github.com/musistudio/claude-code-router) | Routes Claude Code to other model providers | Not something to use on newsroom work |
+| [winfunc/opcode](https://github.com/winfunc/opcode), [siteboon/claudecodeui](https://github.com/siteboon/claudecodeui) | AGPL-3.0 desktop and web front-ends; the Claude desktop app covers them | — |
+
+**The motion list (13 Nov 2026)**
+
+| Item | Status |
+|---|---|
+| LottieFiles/motion-design-skill, hairline, anatomy, three.js, react-postprocessing, three.quarks, Tweakpane, GSAP, Remotion, Manim, Openverse, librosa, WhisperX, FFmpeg | Already here (rows 27, 56, 59, 102 and the twelfth and fourteenth surveys). motion-design-skill is unchanged at `d77a9fc` |
+| remotion-dev/skills | Still no licence file; reference only (row 138) |
+| `/anatomy-reveal` (typingmind.com/skills/annnguyentt-anatomy-reveal) | A skill page on TypingMind, not a repository; no licence stated. Not reviewed |
+| [scenario-labs/blender-plugin](https://github.com/scenario-labs/blender-plugin) @ `9d38f5d` | GPL-3.0-or-later, experimental, and needs a paid Scenario API account. Brings Scenario's image, video, 3D, PBR-material, audio and 360-environment generation into Blender, with a local MCP server and **Blockout** (a written scene description turned into a greybox layout). Notes only |
+| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | A web player for Lottie files. Our films are delivered as video; for a Lottie deliverable, `tools/effectcraft/` exports Lottie |
+| [motiondivision/ai-kit](https://github.com/motiondivision/ai-kit) | No top-level licence file; notes in `tools/motion-ai-kit/` |
+| [pmndrs/react-three-rapier](https://github.com/pmndrs/react-three-rapier) | Installs from npm; a section in `tools/threejs-addons/` |
