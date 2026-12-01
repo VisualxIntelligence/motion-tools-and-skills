@@ -78,6 +78,10 @@ cd template && npm install && npm run dev
 
 **Comments in the code.** Some demo comments still cite timecodes of named third-party promos, as research notes.
 
+## Rechecked 1 December 2026
+
+Upstream is at `28c4648` (29 Nov 2026), still 124 cards. Since `43bd349` it has Windows fixes for the workbench, a restored hold on the opening wordmark, a QA fix for sampling short clips, translations, and a new route for sound: new SFX come from Freesound (`references/sfx-sourcing.md`, in Chinese), and its `ATTRIBUTION.md` now admits that several older Mixkit files cannot be traced. We never copied that audio. **No resync:** our copy is an English translation, and none of the changes touch the cards or the method. A second repo shared the same day, [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft), is mostly this skill's rules condensed into English, so it was not added (see [`../../docs/reference-only.md`](../../docs/reference-only.md#24-seventeenth-survey-reviewed-not-copied)).
+
 ## Changes from upstream
 
 **Translated.** `SKILL.md`, all 124 cards plus `ATTRIBUTION.md`, `references/*.md`, `demos/README.md`, `template/TEMPLATE.md` and `THEMES.md` are now English (heading and key names were normalised). Comments inside `.tsx`, `.mjs` and `.py` files are still in Chinese.
