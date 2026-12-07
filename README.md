@@ -18,7 +18,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 
 | Folder | Holds |
 |---|---|
-| [`skills/`](skills/README.md) | 41 Claude Code skills that make films |
+| [`skills/`](skills/README.md) | 42 Claude Code skills that make films |
 | [`design/`](design/README.md) | Brand, type, palette and design-system skills: where a film's look comes from |
 | [`engineering/`](engineering/README.md) | Buildings as the subject: AEC films and models for MAKEENA |
 | [`tools/`](tools/README.md) | Render, check, edit and finish: scripts, and notes for apps and MCP servers |
@@ -54,8 +54,8 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`video-production-skills`](skills/video-production-skills/NOTES.md) | Eleven editorial skills: evidence-linked script, shot plan, explainer-motion brief, voice and caption sync, cover, release QA |
 | [`lower-thirds`](skills/lower-thirds/NOTES.md) | Transparent lower thirds as ProRes 4444 / VP9 alpha, with alpha and title-safe checks |
 | [`social-media-research`](skills/social-media-research/NOTES.md) | Research before production: outlier posts, trends, transcripts, comments and competitor teardowns across TikTok, Instagram, YouTube, LinkedIn and X (ScrapeCreators API key) |
-| [`cinematic-video`](skills/cinematic-video/NOTES.md) | **New.** Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
-| [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | **New.** motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
+| [`cinematic-video`](skills/cinematic-video/NOTES.md) | Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
+| [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
 | [`vox-director`](skills/vox-director/NOTES.md) | Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
 
 ### Music videos and painted or styled films
@@ -77,7 +77,8 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`blender-agent-skills`](skills/blender-agent-skills/NOTES.md) | 28 tested Blender 5.2/5.3 skills: modelling, retopology and UVs, PBR, baking, rigging, animation, time of day, weather, lookdev, rendering, environments, LODs, export to Unreal and web, and an asset QA gate |
 | [`img2threejs`](skills/img2threejs/NOTES.md) | One reference image → a code-only, rigged, animatable Three.js model, built in gated passes |
 | [`dream-loop`](skills/dream-loop/NOTES.md) | High-fidelity 3D scenes built to a generated target screenshot until a fresh judge scores them 8/10; fal.ai image-to-3D helper |
-| [`threejs-scene-fx`](skills/threejs-scene-fx/NOTES.md) | Five Three.js skills: a realistic ocean, underwater god rays, sky rays, a sky background and 200% rendering |
+| [`threejs-scene-fx`](skills/threejs-scene-fx/NOTES.md) | Ten Three.js skills: a realistic ocean, underwater god rays, sky rays, a sky background, 200% rendering, and **new**: a building that assembles from wireframe to solid, photographic lenses and depth of field, survey and point-cloud scans, rain on the lens |
+| [`procedural-film`](skills/procedural-film/NOTES.md) | **New.** Eight short skills for directing a 3D short made in Three.js: beats as verb, object, visible change and frame; transitions through a reflection or matched shape; first-person camera, hands, eyewear, AR readouts, dot grids, photoreal sets |
 
 ### Craft, review and finishing
 
@@ -192,8 +193,8 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
   - 4 styles, MP4 or transparent ProRes.
   - Batch-rendered from a plan built from the script.
 - [`herk-edit-kit/`](starters/herk-edit-kit/NOTES.md): an AI editor for talking-head footage: silence and mistake cutting, storytelling, motion-graphic beats, reels, 406 card drafts and a measured editing playbook.
-- [`escapement/`](starters/escapement/NOTES.md): **new.** A whole 36 s cinematic 3D short made by Claude Code driving Blender from Python: per-act agents and a director pass, a GPU-locked render queue, an exposure check on every still, and the edit, grade and mix in code.
-- [`marketing-videos/`](starters/marketing-videos/NOTES.md): **new.** A Remotion project for launch films that mix code with AI footage, with its own skills: measure a reference film frame by frame, Higgsfield B-roll behind a stills-first gate, a real 3D device on screen, a three-layer audio stack.
+- [`escapement/`](starters/escapement/NOTES.md): A whole 36 s cinematic 3D short made by Claude Code driving Blender from Python: per-act agents and a director pass, a GPU-locked render queue, an exposure check on every still, and the edit, grade and mix in code.
+- [`marketing-videos/`](starters/marketing-videos/NOTES.md): A Remotion project for launch films that mix code with AI footage, with its own skills: measure a reference film frame by frame, Higgsfield B-roll behind a stills-first gate, a real 3D device on screen, a three-layer audio stack.
 - [`ambient-loops/`](starters/ambient-loops/NOTES.md): Twenty slow CSS-animated SVG backdrops (risograph dawn, pen-plotter tide, LED departure board, cut-paper garden…) rendered to seamless, frame-exact MP4 loops at any aspect, for plates behind quotes, lower thirds and audiograms. Renderer tested.
 - Pointers to the kinetic-reel, painted-cartoon, web-intro and p5-overlay templates inside the skills.
 
@@ -229,7 +230,7 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
 
 **Working with Claude Code**
 
-- [`choosing-a-skill.md`](docs/choosing-a-skill.md): **new.** One default skill per job, which overlapping skills to use instead and when, the five Blender topic pairs, and a 12-skill starter set for `~/.claude/skills/`.
+- [`choosing-a-skill.md`](docs/choosing-a-skill.md): One default skill per job, which overlapping skills to use instead and when, the five Blender topic pairs, and a 12-skill starter set for `~/.claude/skills/`.
 - [`guides/claude-code-workflow/`](docs/guides/claude-code-workflow/NOTES.md): What to install around the film skills: credit tracking (ccusage, session-report, a status line), current library docs (context7), a browser MCP, a look-dev playground, and Claude on this repo's pull requests.
 
 **3D and research**
@@ -273,6 +274,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 15 | 29 Nov | Blender art direction (37 skills and a reference-matching loop), a three.js VFX kit and scorecard, a tested song-to-scene cutter for AI music videos, and notes for v2 video version control and YUZU Creator Studio |
 | 16 | 1 Dec | An FFmpeg finishing-and-delivery skill, a Vox-style collage explainer skill, Anthropic's GIF and generative-art skills, twenty ambient backdrops with a tested loop renderer, honest-explainer principles; notes for CapCut drafts, Flue (Premiere and Photoshop scripting), blender-kiln, Motion's AI kit, Rapier physics and the Claude Code add-ons worth installing |
 | 17 | 1 Dec | A sourced-documentary skill with a layout probe, the every-frame-is-code long-form kit, a code-plus-AI-footage launch starter, the ESCAPEMENT Blender film as a starter, and a page for choosing between overlapping skills |
+| 18 | 7 Dec | A recheck of Meng To's skills: eight procedural-film skills for directing a Three.js short, five 3D effects (construction sequence, camera lenses, survey and point-cloud scans, lens rain) and two syncs |
 
 ## Licences
 

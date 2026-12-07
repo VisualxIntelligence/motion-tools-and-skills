@@ -2,7 +2,7 @@
 
 The repo collects many skills that do similar jobs on purpose: each was kept for a strength the others lack. **Installing them all at once is the mistake.** Claude Code picks a skill by its description, and about a dozen descriptions here say "launch film", "promo" or "explainer". With several of them in `~/.claude/skills/`, which one runs is unpredictable. This page names one default per job, says when to use the others instead, and suggests a starter set to keep installed.
 
-Checked 1 December 2026: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
+Checked 1 December 2026, updated 7 December: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
 
 ## One default per job
 
@@ -21,6 +21,8 @@ Checked 1 December 2026: no two skills share a name, here or with the skills alr
 | **Lower thirds and broadcast overlays** | [`lower-thirds`](../skills/lower-thirds/NOTES.md) | simple burned-in straps on a social cut → [`ffmpeg-skill`](../skills/ffmpeg-skill/NOTES.md) | Canvas → alpha video |
 | **Music video** | [`motion-graphics-music-video`](../skills/motion-graphics-music-video/NOTES.md) (characters, Fal.ai) | watercolour and ink → [`painted-animation`](../skills/painted-animation/NOTES.md); a film style from a library of 51 → [`lemo-opuscar`](../skills/lemo-opuscar/NOTES.md); cutting a song into scenes → [`tools/vocal-scene-cuts`](../tools/vocal-scene-cuts/NOTES.md) | p5 / HTML |
 | **Simulation-style film** (agents, particles, machines) | [`claude-motion`](../skills/claude-motion/NOTES.md) | — | HTML |
+| **3D short with a story, in Three.js** | [`procedural-film`](../skills/procedural-film/NOTES.md) (direction, transitions, first-person camera) | the same in Blender → the [`escapement`](../starters/escapement/NOTES.md) starter | three.js |
+| **A building or landmark assembling itself** | [`threejs-scene-fx/3d-construction-sequence`](../skills/threejs-scene-fx/3d-construction-sequence/SKILL.md) (wire leads, solid settles) | from a BIM model in build order → [`engineering/build-sequence-film`](../engineering/skills/build-sequence-film/NOTES.md); in Blender → `blender-agent-skills` | three.js |
 | **Physical product film** | [`3d-product`](../skills/3d-product/NOTES.md) | — | Blender |
 | **AI video with a camera move you wrote** | [`ai-camera-control`](../skills/ai-camera-control/NOTES.md) | — | three.js previs (in Remotion) or Blender → Higgsfield/Seedance |
 | **Finishing and delivery** (cuts, reframes, captions, loudness, platform checks) | [`ffmpeg-skill`](../skills/ffmpeg-skill/NOTES.md) | an editable Resolve/Premiere timeline → [`tools/auto-editor`](../tools/auto-editor/NOTES.md); an editable CapCut project → [`tools/capcut-cli`](../tools/capcut-cli/NOTES.md) | FFmpeg |
