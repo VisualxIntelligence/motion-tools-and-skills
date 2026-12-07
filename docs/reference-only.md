@@ -6,7 +6,7 @@ These are the useful things found while surveying the source repos ([`../SOURCES
 
 To unlock any item, open an issue on the upstream repo asking the author to add a licence (MIT or Apache-2.0).
 
-Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22) and 1 December 2026 (section 23). PDoomVideo was rechecked on 21 October: same commit, still no licence.
+Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22) and 1 December 2026 (sections 23 and 24). PDoomVideo was rechecked on 21 October: same commit, still no licence.
 
 ---
 
@@ -370,3 +370,13 @@ From the 1 December 2026 survey of three lists: 25 "free GitHub repos for Claude
 | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | A web player for Lottie files. Our films are delivered as video; for a Lottie deliverable, `tools/effectcraft/` exports Lottie |
 | [motiondivision/ai-kit](https://github.com/motiondivision/ai-kit) | No top-level licence file; notes in `tools/motion-ai-kit/` |
 | [pmndrs/react-three-rapier](https://github.com/pmndrs/react-three-rapier) | Installs from npm; a section in `tools/threejs-addons/` |
+
+## 24. Seventeenth survey: reviewed, not copied
+
+From the 1 December 2026 survey of eight repos in a LinkedIn list of "code-to-frame" and "code-orchestrated" video tools. Rows 164–171 of SOURCES.md. Kept: `skills/cinematic-video/`, `skills/every-frame-is-code/`, `starters/marketing-videos/`, `starters/escapement/`; video-shotcraft rechecked.
+
+| Item | Why not added | Worth knowing (in our words) |
+|---|---|---|
+| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) @ `c8a3e75` (MIT) | An all-in-one skill (short films, ads, music videos, footage edits and 10-minute YouTube documentaries) that overlaps nearly everything here. It installs **skill hooks that run its Python guard on every prompt, every tool call and every stop** while it is loaded, its questions and progress notes are written Turkish-first, and its look boards borrow the Lemo-Opuscar styles we already have | Its documentary "Film mode" is the useful part: every claim about a real person or event carries its source; an open question planted in the first minute and a "curiosity map" to hold viewers; archive photos, maps and footage from open archives with a licence record (`references/assets-and-licences.md`); a −14 LUFS master and a credits file for the description. `skills/cinematic-video/` covers the sourcing for shorter films |
+| [berlinify/motion-lab](https://github.com/berlinify/motion-lab) @ `06daab8` | **No licence file** | One `package.json` holding three pipelines: Remotion (with GSAP and React Three Fiber inside compositions), Motion Canvas for 2-D explainers, and Satori + resvg for thumbnails and title cards. Its footage skills (`video-analyze` with ffmpeg `scdet`/`silencedetect`/`ebur128`, `video-transcribe` with whisper.cpp, `video-highlights`) are covered here by `skills/ffmpeg-skill/`, `tools/whisperx/` and `tools/auto-editor/` |
+| [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft) @ `c17ab30` (MIT + Apache-2.0) | **Mostly a duplicate**: its "case law" is video-shotcraft's rules (row 21, already translated to English in `skills/video-shotcraft/`), joined with parts of three other video skills | Its additions: a 157-technique shot vocabulary in ten categories, beat sync to within 3 frames, and a pre-delivery checklist keyed to frame numbers. The rule worth remembering: one film got six rounds of "slower, hold longer" and none of the reverse, so default to slower |

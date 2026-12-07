@@ -2,6 +2,8 @@
 
 Claude Code agent skills for making motion graphics and video. Each folder is a complete skill (`SKILL.md` plus references, scripts and templates) copied from its upstream repo with its licence. Each has a `NOTES.md` with our summary: what it makes, when to use it, what it needs, and what we changed.
 
+> **Which to install?** Many skills here overlap on purpose. See [`../docs/choosing-a-skill.md`](../docs/choosing-a-skill.md) for one default per job and a starter set.
+
 | Skill | Makes | Stack | Needs | Source |
 |---|---|---|---|---|
 | [`kinetic-reel`](kinetic-reel/NOTES.md) | Kinetic-typography reels: showreels, promos, intros, with three.js layers and a synthesised beat-locked score | Canvas 2D + three.js + WebGL post, headless Chrome, ffmpeg | Node, Chrome, ffmpeg | opus-video-skills (MIT) |
@@ -44,6 +46,8 @@ Claude Code agent skills for making motion graphics and video. Each folder is a 
 | [`vox-director`](vox-director/NOTES.md) | **Vox-style paper-collage explainers from one topic**: beat map and style bake-off gates, a collage poster per beat, image-to-video motion, voice, music, ducked mix and captions; A-roll (restyle a talking head), C-roll (one photo as a sticker) and presenter modes; a local keyframe engine that cuts a poster into pieces and assembles them with no video model | Python, Pillow, ffmpeg, Atlas Cloud API | `ATLASCLOUD_API_KEY` (paid), ffmpeg | Alisa0808/vox-director (MIT); watermark off by default |
 | [`slack-gif-creator`](slack-gif-creator/NOTES.md) | Small animated GIFs and stickers drawn in Python: a GIF builder, 20 eases with squash-and-stretch and arcs, size validators, recipes for shake, pulse, bounce, spin, zoom and bursts | Python, Pillow, imageio | Python | anthropics/skills (Apache-2.0) |
 | [`algorithmic-art`](algorithmic-art/NOTES.md) | Seeded p5.js generative art that starts from a written "algorithmic philosophy", in a viewer with seed navigation and sliders (swap its Anthropic branding before sharing) | p5.js | A browser; `headless-render` to film it | anthropics/skills (Apache-2.0) |
+| [`cinematic-video`](cinematic-video/NOTES.md) | **Sourced documentaries and retrospectives** from a one-line brief: verified dated timeline with sources, cold open + 4–6 rising acts + finale, one `timeline.json` driving scenes and a numpy-synthesised score, a layout probe (`OUT`/`CLIP`/`SPILL`/`OVERLAP` must be 0) and a contact-sheet pass; 1080p master + 720p share copy | Remotion, numpy | Node 18+, ffmpeg, Python + uv; Remotion company licence for 4+ people | mylxsw/cinematic-video-skill (MIT) |
+| [`every-frame-is-code`](every-frame-is-code/NOTES.md) | **motion-kit**: films drawn in one HTML file (`draw(t)`), 18 guides including a long-form method for 1–3 minute films, a film runtime (tempo map, shots, chapters, transitions), pixel/retro screens, chiptune as text, demoscene effects; frame-exact renderer and reference-video analyser | Canvas, WebGL, three.js, Web Audio | Node 18+, Chrome, ffmpeg | kiselas/every-frame-is-code (MIT) |
 | `papermotion` | Paper-cutout films in a simulation-driven engine | TypeScript, playwright-core, ffmpeg | Node 22.18+, pnpm | Lives with its engine: [`../starters/papermotion/.claude/skills/papermotion/`](../starters/papermotion/.claude/skills/papermotion/) |
 
 The first four share one method: storyboard first with a sign-off, every frame a pure function of time, the agent reviews contact sheets and strips of its own frames, then a parallel render and an ffmpeg encode. See [`../docs/techniques.md`](../docs/techniques.md).

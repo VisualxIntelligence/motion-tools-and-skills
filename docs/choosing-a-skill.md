@@ -1,0 +1,71 @@
+# Choosing a skill
+
+The repo collects many skills that do similar jobs on purpose: each was kept for a strength the others lack. **Installing them all at once is the mistake.** Claude Code picks a skill by its description, and about a dozen descriptions here say "launch film", "promo" or "explainer". With several of them in `~/.claude/skills/`, which one runs is unpredictable. This page names one default per job, says when to use the others instead, and suggests a starter set to keep installed.
+
+Checked 1 December 2026: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
+
+## One default per job
+
+**Engine note.** Remotion needs a paid company licence for organisations of 4+ people. For Al Jazeera or MAKEENA work, prefer the HTML, HyperFrames and Blender routes unless a licence is in place. The defaults below are chosen with that in mind.
+
+| Job | Default | Use instead when… | Engine |
+|---|---|---|---|
+| **Launch, update or feature film for software** | [`cinetic`](../skills/cinetic/NOTES.md) (`--engine hyperframes`) | one continuous morphing UI with a cursor → [`product-launch-motion`](../skills/product-launch-motion/NOTES.md); you want 101 themes and a variety audit so no two films match → [`saas-motion-video`](../skills/saas-motion-video/NOTES.md); you want shot-by-shot recipe cards → [`video-shotcraft`](../skills/video-shotcraft/NOTES.md) (Remotion); code plus AI footage → the [`marketing-videos`](../starters/marketing-videos/NOTES.md) starter (Remotion) | HyperFrames or Remotion |
+| **The app shown working inside a film** | [`html-demo`](../skills/html-demo/NOTES.md) | — | HTML |
+| **Kinetic-type reel or showreel** | [`kinetic-reel`](../skills/kinetic-reel/NOTES.md) | one ready-made type effect → [`kinetic-type-vault`](../skills/kinetic-type-vault/NOTES.md); beat-locked in HyperFrames → [`hyperframes-motion-reel`](../skills/hyperframes-motion-reel/NOTES.md) | HTML/three.js |
+| **One-minute explainer to a voice-over** | [`html-explainer-video`](../skills/html-explainer-video/NOTES.md) | a news stretch in paper collage → [`vox-director`](../skills/vox-director/NOTES.md); pure canvas, pixel or retro → [`every-frame-is-code`](../skills/every-frame-is-code/NOTES.md) | HTML |
+| **Documentary, retrospective or history film with sourced facts** | [`cinematic-video`](../skills/cinematic-video/NOTES.md) | — | Remotion (licence) |
+| **1–3 minute film with a story** | any of the above, plus the method in [`every-frame-is-code/14-long-form.md`](../skills/every-frame-is-code/14-long-form.md) (thesis, through-line, callbacks) | — | — |
+| **Animated diagrams** (architecture, sequence, flow, code) | [`animated-diagrams`](../skills/animated-diagrams/NOTES.md) | a technical idea as a machine → [`anatomy`](../skills/anatomy/NOTES.md); a single line figure → [`hairline`](../skills/hairline/NOTES.md) | HyperFrames/GSAP |
+| **Graphics over a presenter** | [`talking-head-b-roll`](../skills/talking-head-b-roll/NOTES.md) | a whole talking-head edit → the [`herk-edit-kit`](../starters/herk-edit-kit/NOTES.md) starter | HTML |
+| **Lower thirds and broadcast overlays** | [`lower-thirds`](../skills/lower-thirds/NOTES.md) | simple burned-in straps on a social cut → [`ffmpeg-skill`](../skills/ffmpeg-skill/NOTES.md) | Canvas → alpha video |
+| **Music video** | [`motion-graphics-music-video`](../skills/motion-graphics-music-video/NOTES.md) (characters, Fal.ai) | watercolour and ink → [`painted-animation`](../skills/painted-animation/NOTES.md); a film style from a library of 51 → [`lemo-opuscar`](../skills/lemo-opuscar/NOTES.md); cutting a song into scenes → [`tools/vocal-scene-cuts`](../tools/vocal-scene-cuts/NOTES.md) | p5 / HTML |
+| **Simulation-style film** (agents, particles, machines) | [`claude-motion`](../skills/claude-motion/NOTES.md) | — | HTML |
+| **Physical product film** | [`3d-product`](../skills/3d-product/NOTES.md) | — | Blender |
+| **AI video with a camera move you wrote** | [`ai-camera-control`](../skills/ai-camera-control/NOTES.md) | — | three.js previs (in Remotion) or Blender → Higgsfield/Seedance |
+| **Finishing and delivery** (cuts, reframes, captions, loudness, platform checks) | [`ffmpeg-skill`](../skills/ffmpeg-skill/NOTES.md) | an editable Resolve/Premiere timeline → [`tools/auto-editor`](../tools/auto-editor/NOTES.md); an editable CapCut project → [`tools/capcut-cli`](../tools/capcut-cli/NOTES.md) | FFmpeg |
+| **Colour** | [`color-grade`](../skills/color-grade/NOTES.md) | — | `.cube` LUTs |
+
+**Broad "make any video" skills.** [`motion-designer`](../skills/motion-designer/NOTES.md), [`motionmaxxing`](../skills/motionmaxxing/NOTES.md) and [`opus-visual-motion-engine`](../skills/opus-visual-motion-engine/NOTES.md) each claim launch films, promos, explainers and kinetic type at once. The account already has a generalist, `motion-director`, so don't install these beside it. Read their rules instead: motionmaxxing's measured eases and G0–G5 gates, motion-designer's determinism gate and Arabic voice-over, and opus-visual-motion-engine's `qa.mjs`.
+
+## Blender: install one side of each pair
+
+[`blender-agent-skills`](../skills/blender-agent-skills/NOTES.md) has tested Blender 5.2/5.3 scripts; [`blender-art-direction`](../skills/blender-art-direction/NOTES.md) says what a shot should look like. Five topics are covered by both:
+
+| Topic | Install | Leave out |
+|---|---|---|
+| Lighting and look-dev | `blender-lighting-lookdev` | `lighting`, `lookdev` (and the account already has `cinematic-lighting`) |
+| Rendering | `blender-rendering` | `rendering` |
+| Materials | `blender-pbr-materials`, `blender-texturing` | `materials` |
+| Physics and destruction | `blender-simulation` | `physics-sim` (read its frame-triggered destruction notes) |
+| Environments | `blender-environment-kits` | `environment-artist`, `set-dressing` |
+
+From blender-art-direction, install what has no twin: `blender-director` (with the reference-image-matching loop), `camera-cinematography`, `compositing`, `archviz`, and the one look, mood or world a project needs. Its generic folder names (`lighting`, `rendering`, `materials`) would also collide with any other skill of the same name in `~/.claude/skills/`. For a whole film made in Blender, start from the [`escapement`](../starters/escapement/NOTES.md) starter.
+
+## Overlaps that are fine
+
+These do similar work but are not triggered by a request's wording, or do different jobs:
+
+- **Frame renderers:** [`tools/headless-render`](../tools/headless-render/NOTES.md), `tools/lemo-core`, claude-motion's `capture.mjs`, every-frame-is-code's `render.mjs` and [`starters/ambient-loops`](../starters/ambient-loops/NOTES.md)' loop renderer. Use the one that came with the film's skill.
+- **Reference-film analysis:** [`tools/film-analysis`](../tools/film-analysis/NOTES.md), every-frame-is-code's `analyze.mjs`, marketing-videos' `motion-from-reference` and [`awwwards-motion-study`](../skills/awwwards-motion-study/NOTES.md) (for websites).
+- **Captions and transcripts:** [`tools/whisperx`](../tools/whisperx/NOTES.md) for word timing (Arabic included), then ffmpeg-skill or the film's own caption layer to draw them.
+- **Motion rules:** [`motion-design-principles`](../skills/motion-design-principles/NOTES.md) and the guides in [`docs/guides/`](README.md) are reference reading, not competing producers.
+
+## A starter set for `~/.claude/skills/`
+
+These twelve sit beside what the account already has (`motion-director`, the Remotion and GSAP plugins, the three.js skills, `cinematic-lighting`) without two of them answering the same request:
+
+1. `cinetic`: launch and update films
+2. `html-demo`: the app working inside a film
+3. `html-explainer-video`: one-minute voice-over explainers
+4. `cinematic-video`: sourced documentaries and retrospectives
+5. `animated-diagrams`: diagrams that build, with Arabic RTL
+6. `talking-head-b-roll`: graphics over a presenter
+7. `lower-thirds`: broadcast overlays with alpha
+8. `ai-camera-control`: AI shots with a written camera
+9. `3d-product`: product films in Blender
+10. `blender-agent-skills`: the bundle, with the five pairs above resolved in its favour
+11. `blender-art-direction`: only `blender-director`, `camera-cinematography`, `compositing`
+12. `ffmpeg-skill`: finishing and delivery for every film
+
+Everything else stays in the repo and goes into a project's `.claude/skills/` when that project needs it. Starters such as `marketing-videos` already carry their skills that way.

@@ -3,6 +3,7 @@
 | File / folder | What it is |
 |---|---|
 | [`techniques.md`](techniques.md) | **Start here.** The working rules shared by the surveyed repos, applied to our stack: frames as pure functions of time, parallel rendering, the agent's visual review loop, timing to music, sound and loudness, look-development notes, process, and how to write a video prompt. |
+| [`choosing-a-skill.md`](choosing-a-skill.md) | **Which skill to use and install.** One default per job with when to use the others, the five Blender topic pairs, harmless overlaps, and a 12-skill starter set for `~/.claude/skills/` |
 | [`reference-only.md`](reference-only.md) | Useful material that could not be copied here (repos without a licence, and third-party content inside licensed repos), and surveyed material left out for scope, with what it does and where to find it upstream. |
 | [`guides/lemo-opuscar/`](guides/lemo-opuscar/NOTES.md) | Lemo-Opuscar's agent router (`AGENTS.md`), directing guide (`DIRECTOR.md`), pipeline guide (`TECHNIQUE.md`) how styles are added (`MAINTAINING.md`) and how to turn a style into your own (`MY-STYLES.md`). MIT. |
 | [`guides/iart-motion-fundamentals/`](guides/iart-motion-fundamentals/NOTES.md) | Easing library with exact curves, beat-sync frame maths, shot grids and safe areas, OKLCH colour motion, a motion-language spec, GSAP diagram and isometric recipes, a GLSL cookbook, storyboard-as-data and QC. MIT. |
