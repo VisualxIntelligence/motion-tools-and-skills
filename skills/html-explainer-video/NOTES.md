@@ -52,4 +52,5 @@ Copy or symlink this folder to `~/.claude/skills/html-explainer-video/` (see [`.
 - **Copied unchanged:** `SKILL.md`, `references/`, `scripts/`, `sounds/` (with its licence), and the demo's code, looks, words and script; the repo's `LICENSE` added.
 - **Left out:** the demo's voice (`demo/voice.mp3`, 0.9 MB), its pictures (`demo/pictures/`, including Fil's logo) and `preview.jpg`. The demo source is kept to read; run it from upstream, or give it your own `voice.mp3` and pictures. Also `agents/openai.yaml` (Codex interface metadata).
 - **References to sibling skills** (`html-reel`, `website-to-motion-design`) point at Meng To's repo; `html-reel` is described in [`../../docs/reference-only.md`](../../docs/reference-only.md#13-sixth-survey-reviewed-not-copied).
+- **Synced 7 December 2026** to `ce62413`: three small edits upstream. Paid steps now wait for a *typed* yes, any post is saved paused, and `references/camera.md` adds a route for a trained HeyGen Avatar 6 twin in place of recording yourself. The "no generated person" rule is unchanged.
 - **Not run here.** Nothing in this folder was executed during the copy.
