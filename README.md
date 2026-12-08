@@ -77,8 +77,8 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`blender-agent-skills`](skills/blender-agent-skills/NOTES.md) | 28 tested Blender 5.2/5.3 skills: modelling, retopology and UVs, PBR, baking, rigging, animation, time of day, weather, lookdev, rendering, environments, LODs, export to Unreal and web, and an asset QA gate |
 | [`img2threejs`](skills/img2threejs/NOTES.md) | One reference image → a code-only, rigged, animatable Three.js model, built in gated passes |
 | [`dream-loop`](skills/dream-loop/NOTES.md) | High-fidelity 3D scenes built to a generated target screenshot until a fresh judge scores them 8/10; fal.ai image-to-3D helper |
-| [`threejs-scene-fx`](skills/threejs-scene-fx/NOTES.md) | Ten Three.js skills: a realistic ocean, underwater god rays, sky rays, a sky background, 200% rendering, and **new**: a building that assembles from wireframe to solid, photographic lenses and depth of field, survey and point-cloud scans, rain on the lens |
-| [`procedural-film`](skills/procedural-film/NOTES.md) | **New.** Eight short skills for directing a 3D short made in Three.js: beats as verb, object, visible change and frame; transitions through a reflection or matched shape; first-person camera, hands, eyewear, AR readouts, dot grids, photoreal sets |
+| [`threejs-scene-fx`](skills/threejs-scene-fx/NOTES.md) | Ten Three.js skills: a realistic ocean, underwater god rays, sky rays, a sky background, 200% rendering, a building that assembles from wireframe to solid, photographic lenses and depth of field, survey and point-cloud scans, rain on the lens |
+| [`procedural-film`](skills/procedural-film/NOTES.md) | Eight short skills for directing a 3D short made in Three.js: beats as verb, object, visible change and frame; transitions through a reflection or matched shape; first-person camera, hands, eyewear, AR readouts, dot grids, photoreal sets |
 
 ### Craft, review and finishing
 
@@ -145,6 +145,8 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`kdenlive-mcp/`](tools/kdenlive-mcp/NOTES.md): a headless agent editor that assembles a timeline, renders with output checks and exports OTIO for Resolve.
 - [`open-fusion-mcp/`](tools/open-fusion-mcp/NOTES.md): editable Fusion node graphs in Resolve built by an agent; macOS only for now.
 - [`effectcraft/`](tools/effectcraft/NOTES.md): an open After Effects-style compositor with an MCP server; alpha, watch.
+- [`openshorts/`](tools/openshorts/NOTES.md): **new.** Long interviews and panels → reframed, captioned 9:16 clips, with two speakers stacked instead of shrunk; self-hosted with a local LLM so footage stays in-house.
+- [`satori/`](tools/satori/NOTES.md): **new.** HTML and CSS → SVG/PNG with no browser, Arabic shaping included: carousel slides, thumbnails and title cards in bulk.
 - [`capcut-cli/`](tools/capcut-cli/NOTES.md): Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
 - [`flue/`](tools/flue/NOTES.md): A shell bridge into Premiere Pro, Photoshop, Illustrator, Audition and other apps' own scripting, where no MCP exists.
 
@@ -275,6 +277,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 16 | 1 Dec | An FFmpeg finishing-and-delivery skill, a Vox-style collage explainer skill, Anthropic's GIF and generative-art skills, twenty ambient backdrops with a tested loop renderer, honest-explainer principles; notes for CapCut drafts, Flue (Premiere and Photoshop scripting), blender-kiln, Motion's AI kit, Rapier physics and the Claude Code add-ons worth installing |
 | 17 | 1 Dec | A sourced-documentary skill with a layout probe, the every-frame-is-code long-form kit, a code-plus-AI-footage launch starter, the ESCAPEMENT Blender film as a starter, and a page for choosing between overlapping skills |
 | 18 | 7 Dec | A recheck of Meng To's skills: eight procedural-film skills for directing a Three.js short, five 3D effects (construction sequence, camera lenses, survey and point-cloud scans, lens rain) and two syncs |
+| 19 | 8 Dec | OpenShorts for 9:16 cut-downs of long interviews and Satori for stills without a browser (notes); stop-slop, Agent-Reach and TrendRadar reviewed |
 
 ## Licences
 
