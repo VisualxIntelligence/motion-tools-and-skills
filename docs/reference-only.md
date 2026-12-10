@@ -6,7 +6,7 @@ These are the useful things found while surveying the source repos ([`../SOURCES
 
 To unlock any item, open an issue on the upstream repo asking the author to add a licence (MIT or Apache-2.0).
 
-Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22), 1 December 2026 (sections 23 and 24), 7 December 2026 (section 25) and 8 December 2026 (section 26). PDoomVideo was rechecked on 21 October: same commit, still no licence.
+Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22), 1 December 2026 (sections 23 and 24), 7 December 2026 (section 25), 8 December 2026 (section 26) and 10 December 2026 (section 27). PDoomVideo was rechecked on 21 October: same commit, still no licence.
 
 ---
 
@@ -403,3 +403,14 @@ Five repos shared as t.co links on 8 December 2026. Rows 173–177 of SOURCES.md
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) @ `8da1f03` (MIT) | A prose-editing skill, not motion; it is already installed on the account as `stop-slop` | **The installed copy has only `SKILL.md`; upstream also has `references/phrases.md`, `structures.md` and `examples.md`, which the skill points to.** Reinstall the whole folder to get the phrase and structure lists. Worth running on voice-over scripts and on-screen copy before a render |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) @ `8d9ecc1` (MIT) | Research tooling, not motion; overlaps `skills/social-media-research/` for the Western platforms | One read-only CLI (and MCP) for X, Reddit, YouTube subtitles, Bilibili, Xiaohongshu, V2EX, GitHub, Xueqiu quotes and job boards. **Caution:** for sites that need a login it copies that site's sign-in from your Chrome into its own background browser, so keep it off a work machine with newsroom accounts |
 | [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar) @ `c4dd606` | **GPL-3.0**, and a monitoring service, not motion | Aggregates Chinese hot lists (Zhihu, Weibo, Wallstreetcn and others, through the newsnow API), RSS feeds and scheduled web search, filters by keyword, adds AI analysis and translation, and pushes alerts to Telegram, email, WeChat and others; an MCP server lets an agent query the collected trends. A possible story-finding feed for the daily AI news films if Chinese-platform coverage matters |
+
+## 27. Twentieth survey: reviewed, not copied
+
+A 16-repo list ("brief → block out → animate → add effects → mix → deliver", 10 December 2026). Rows 178–182 of SOURCES.md. Twelve were already here; three new libraries have notes in `tools/motion-libraries/`.
+
+| Item | Status |
+|---|---|
+| [remotion-dev/skills](https://github.com/remotion-dev/skills) @ `95b307d` | Still **no licence file**, the same 14 skills as row 138; the installed Remotion plugin carries them |
+| anime.js, Motion Canvas, three-mesh-bvh, gl-react, Bullet Physics, Tone.js, ffmpeg.wasm | Reviewed in section 21 (row 140); nothing has changed our reasons |
+| three.js, React Postprocessing, FFmpeg, Blender | Used throughout the repo |
+| [pixijs-userland/pixi-viewport](https://github.com/pixijs-userland/pixi-viewport) @ `7828ff1` (MIT) | A pan/zoom/drag camera for interactive PixiJS apps; no skill here uses PixiJS, and for a scripted camera over a 2-D scene `d3-interpolate`'s `interpolateZoom` (in `tools/motion-libraries/`) does the job in any renderer |
