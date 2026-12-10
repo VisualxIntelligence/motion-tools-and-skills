@@ -145,8 +145,9 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`kdenlive-mcp/`](tools/kdenlive-mcp/NOTES.md): a headless agent editor that assembles a timeline, renders with output checks and exports OTIO for Resolve.
 - [`open-fusion-mcp/`](tools/open-fusion-mcp/NOTES.md): editable Fusion node graphs in Resolve built by an agent; macOS only for now.
 - [`effectcraft/`](tools/effectcraft/NOTES.md): an open After Effects-style compositor with an MCP server; alpha, watch.
-- [`openshorts/`](tools/openshorts/NOTES.md): **new.** Long interviews and panels → reframed, captioned 9:16 clips, with two speakers stacked instead of shrunk; self-hosted with a local LLM so footage stays in-house.
-- [`satori/`](tools/satori/NOTES.md): **new.** HTML and CSS → SVG/PNG with no browser, Arabic shaping included: carousel slides, thumbnails and title cards in bulk.
+- [`motion-libraries/`](tools/motion-libraries/NOTES.md): **new.** Seeded noise and springs you can trust in a frame-exact film (pmndrs/math), perceptual colour fades and the smooth map zoom (d3-interpolate), and waveform data for audio on screen (BBC audiowaveform).
+- [`openshorts/`](tools/openshorts/NOTES.md): Long interviews and panels → reframed, captioned 9:16 clips, with two speakers stacked instead of shrunk; self-hosted with a local LLM so footage stays in-house.
+- [`satori/`](tools/satori/NOTES.md): HTML and CSS → SVG/PNG with no browser, Arabic shaping included: carousel slides, thumbnails and title cards in bulk.
 - [`capcut-cli/`](tools/capcut-cli/NOTES.md): Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
 - [`flue/`](tools/flue/NOTES.md): A shell bridge into Premiere Pro, Photoshop, Illustrator, Audition and other apps' own scripting, where no MCP exists.
 
@@ -278,6 +279,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 17 | 1 Dec | A sourced-documentary skill with a layout probe, the every-frame-is-code long-form kit, a code-plus-AI-footage launch starter, the ESCAPEMENT Blender film as a starter, and a page for choosing between overlapping skills |
 | 18 | 7 Dec | A recheck of Meng To's skills: eight procedural-film skills for directing a Three.js short, five 3D effects (construction sequence, camera lenses, survey and point-cloud scans, lens rain) and two syncs |
 | 19 | 8 Dec | OpenShorts for 9:16 cut-downs of long interviews and Satori for stills without a browser (notes); stop-slop, Agent-Reach and TrendRadar reviewed |
+| 20 | 10 Dec | Notes on three small libraries (seeded maths and springs, perceptual colour and map zoom, waveform data); twelve of the sixteen in the list were already here |
 
 ## Licences
 
