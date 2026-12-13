@@ -22,6 +22,10 @@ photo.jpg ─ depth.py ─► depth/           metres (Depth Pro 2) or relative 
 
 **How the layers are chosen** (`layers.py`): the sky and the ground (road, floor, grass, water…) always stay on the back **plate**. The plate is a mesh pushed out by depth, so a street recedes as one surface instead of breaking into slabs. Everything else is banded by depth. The band covering the most of the picture is the background, and only bands in front of it become **cards**: cut-outs with a soft edge, each its own depth mesh. Whole objects (a person, a car, a tree) move as one piece. Big regions such as a "building" are split where their depth jumps, because a fountain in front of a façade is often labelled part of the building. Without segments, a ground plane is fitted by RANSAC so the floor doesn't slice into cards.
 
+## Illustrations: the generative-layers route
+
+For illustrations, paintings and posters, where depth models guess badly, [`generative-layers/`](generative-layers/NOTES.md) has an image model redraw the picture as 3–6 transparent layers and films them as cards with micro-motion and particles. It redraws every pixel, so **never use it on a news photograph**; use this pipeline for those.
+
 ## Quick start
 
 ```bash

@@ -137,7 +137,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`sound-sheet/`](tools/sound-sheet/NOTES.md): a motion cue sheet → a deterministic SFX stem, every sound derived from the motion; plus a sound-family generator.
 - [`whisperx/`](tools/whisperx/NOTES.md): word-level timestamps for captions and cutting to the voice-over, with Arabic alignment.
 - [`vocal-scene-cuts/`](tools/vocal-scene-cuts/NOTES.md): Cut a song into 5–10 s scenes for AI video clips, with every cut in a breath, a gap in the singing, on a bar or at a chord change; vocal or instrumental per scene. Tested.
-- [`voicestudio/`](tools/voicestudio/NOTES.md): **new.** A local ElevenLabs alternative (cloning, voice design, TTS, timed dubbing, transcription in 646 languages) with an MCP server; the default model weights are non-commercial, and cloned voices need consent.
+- [`voicestudio/`](tools/voicestudio/NOTES.md): A local ElevenLabs alternative (cloning, voice design, TTS, timed dubbing, transcription in 646 languages) with an MCP server; the default model weights are non-commercial, and cloned voices need consent.
 - [`openverse/`](tools/openverse/NOTES.md): searching openly licensed music and images, and the licence rules for using them.
 
 ### Editing and finishing
@@ -148,7 +148,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`kdenlive-mcp/`](tools/kdenlive-mcp/NOTES.md): a headless agent editor that assembles a timeline, renders with output checks and exports OTIO for Resolve.
 - [`open-fusion-mcp/`](tools/open-fusion-mcp/NOTES.md): editable Fusion node graphs in Resolve built by an agent; macOS only for now.
 - [`effectcraft/`](tools/effectcraft/NOTES.md): an open After Effects-style compositor with an MCP server; alpha, watch.
-- [`motion-libraries/`](tools/motion-libraries/NOTES.md): **new.** Seeded noise and springs you can trust in a frame-exact film (pmndrs/math), perceptual colour fades and the smooth map zoom (d3-interpolate), and waveform data for audio on screen (BBC audiowaveform).
+- [`motion-libraries/`](tools/motion-libraries/NOTES.md): Seeded noise and springs you can trust in a frame-exact film (pmndrs/math), perceptual colour fades and the smooth map zoom (d3-interpolate), and waveform data for audio on screen (BBC audiowaveform).
 - [`openshorts/`](tools/openshorts/NOTES.md): Long interviews and panels → reframed, captioned 9:16 clips, with two speakers stacked instead of shrunk; self-hosted with a local LLM so footage stays in-house.
 - [`satori/`](tools/satori/NOTES.md): HTML and CSS → SVG/PNG with no browser, Arabic shaping included: carousel slides, thumbnails and title cards in bulk.
 - [`capcut-cli/`](tools/capcut-cli/NOTES.md): Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
@@ -162,7 +162,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - PyMeshLab cleanup, xatlas UVs and meshoptimizer LOD chains.
 - [`mixamo-retarget/`](tools/mixamo-retarget/NOTES.md): human joints → animated Mixamo character GLB, in numpy, without Blender.
 - [`tidewater-asset-pipeline/`](tools/tidewater-asset-pipeline/NOTES.md): CC0 sound sourcing and −23 LUFS normalisation; Blender batch retargeting to GLB and decimation.
-- [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot.
+- [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot, and **new**: a [generative-layers](tools/photo-parallax/generative-layers/NOTES.md) route for illustrations (an image model redraws the picture as layers; cards with micro-motion and particles; never for news photos).
   - Depth from Depth Anything, Depth Pro 2 or an import; panoptic layers; background fill (OpenCV or SDXL).
   - A time-pure three.js page with dolly, truck, orbit, crane and vertigo moves at any aspect.
   - A commercial-safe path is marked.
@@ -182,8 +182,8 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`tegaki/`](tools/tegaki/NOTES.md): handwriting animation from any font, Arabic joining included (tested), frame-exact with controlled time.
 - [`comfyui-piflow/`](tools/comfyui-piflow/NOTES.md): MiniMax H3 video with audio in 2–4 steps in ComfyUI, with the workflows for our 4090 and 3090.
 - [`frame-interpolation/`](tools/frame-interpolation/NOTES.md): RIFE, in ComfyUI or on the command line, and when not to use it.
-- [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): **new.** Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
-- [`openmontage/`](tools/openmontage/NOTES.md): **new.** An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
+- [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
+- [`openmontage/`](tools/openmontage/NOTES.md): An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
 - [`waoowaoo/`](tools/waoowaoo/NOTES.md): a self-hosted AI film workspace (brief, references, generated images and video on one canvas, models through OpenRouter); preview, Elastic License 2.0.
 
 Beat detection, cut detection, green-screen keying, SFX mixing and a synth score also live inside the skills (listed in [`tools/README.md`](tools/README.md)).
@@ -286,6 +286,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 19 | 8 Dec | OpenShorts for 9:16 cut-downs of long interviews and Satori for stills without a browser (notes); stop-slop, Agent-Reach and TrendRadar reviewed |
 | 20 | 10 Dec | Notes on three small libraries (seeded maths and springs, perceptual colour and map zoom, waveform data); twelve of the sixteen in the list were already here |
 | 21 | 13 Dec | Notes for OpenMontage (agentic production pipelines), VoiceStudio (local cloning, TTS and dubbing with MCP) and Comfy Org's official ComfyUI MCP, from the GitHub Repo Offer Vault survey in the sibling agentic repo |
+| 22 | 13 Dec | A generative-layers route for 2.5D parallax from one illustration (banana3-25d-parallax), beside our depth-based photo pipeline |
 
 ## Licences
 
