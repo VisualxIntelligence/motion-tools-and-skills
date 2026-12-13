@@ -6,6 +6,8 @@ Tools, agent skills, prompts and starters for making motion graphics with AI age
 - **Agent-driven apps:** Blender, Unreal Engine, ComfyUI, DaVinci Resolve.
 - **The films it is for:** launch films, news explainers and music videos, with QA gates, sound, captions and licence notes.
 
+Sibling repo: [agentic-tools-and-skills](https://github.com/VisualxIntelligence/agentic-tools-and-skills), for agent skills and tools beyond motion (research, scraping, documents, security, automation).
+
 Everything copied here keeps its upstream licence. Every folder has a `NOTES.md` that says what it does, when to use it, what it needs and what was changed. Where each piece came from is in [`SOURCES.md`](SOURCES.md).
 
 ## Start here
@@ -135,6 +137,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`sound-sheet/`](tools/sound-sheet/NOTES.md): a motion cue sheet → a deterministic SFX stem, every sound derived from the motion; plus a sound-family generator.
 - [`whisperx/`](tools/whisperx/NOTES.md): word-level timestamps for captions and cutting to the voice-over, with Arabic alignment.
 - [`vocal-scene-cuts/`](tools/vocal-scene-cuts/NOTES.md): Cut a song into 5–10 s scenes for AI video clips, with every cut in a breath, a gap in the singing, on a bar or at a chord change; vocal or instrumental per scene. Tested.
+- [`voicestudio/`](tools/voicestudio/NOTES.md): **new.** A local ElevenLabs alternative (cloning, voice design, TTS, timed dubbing, transcription in 646 languages) with an MCP server; the default model weights are non-commercial, and cloned voices need consent.
 - [`openverse/`](tools/openverse/NOTES.md): searching openly licensed music and images, and the licence rules for using them.
 
 ### Editing and finishing
@@ -179,6 +182,8 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`tegaki/`](tools/tegaki/NOTES.md): handwriting animation from any font, Arabic joining included (tested), frame-exact with controlled time.
 - [`comfyui-piflow/`](tools/comfyui-piflow/NOTES.md): MiniMax H3 video with audio in 2–4 steps in ComfyUI, with the workflows for our 4090 and 3090.
 - [`frame-interpolation/`](tools/frame-interpolation/NOTES.md): RIFE, in ComfyUI or on the command line, and when not to use it.
+- [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): **new.** Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
+- [`openmontage/`](tools/openmontage/NOTES.md): **new.** An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
 - [`waoowaoo/`](tools/waoowaoo/NOTES.md): a self-hosted AI film workspace (brief, references, generated images and video on one canvas, models through OpenRouter); preview, Elastic License 2.0.
 
 Beat detection, cut detection, green-screen keying, SFX mixing and a synth score also live inside the skills (listed in [`tools/README.md`](tools/README.md)).
@@ -280,6 +285,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 18 | 7 Dec | A recheck of Meng To's skills: eight procedural-film skills for directing a Three.js short, five 3D effects (construction sequence, camera lenses, survey and point-cloud scans, lens rain) and two syncs |
 | 19 | 8 Dec | OpenShorts for 9:16 cut-downs of long interviews and Satori for stills without a browser (notes); stop-slop, Agent-Reach and TrendRadar reviewed |
 | 20 | 10 Dec | Notes on three small libraries (seeded maths and springs, perceptual colour and map zoom, waveform data); twelve of the sixteen in the list were already here |
+| 21 | 13 Dec | Notes for OpenMontage (agentic production pipelines), VoiceStudio (local cloning, TTS and dubbing with MCP) and Comfy Org's official ComfyUI MCP, from the GitHub Repo Offer Vault survey in the sibling agentic repo |
 
 ## Licences
 
