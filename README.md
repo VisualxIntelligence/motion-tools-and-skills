@@ -162,7 +162,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - PyMeshLab cleanup, xatlas UVs and meshoptimizer LOD chains.
 - [`mixamo-retarget/`](tools/mixamo-retarget/NOTES.md): human joints → animated Mixamo character GLB, in numpy, without Blender.
 - [`tidewater-asset-pipeline/`](tools/tidewater-asset-pipeline/NOTES.md): CC0 sound sourcing and −23 LUFS normalisation; Blender batch retargeting to GLB and decimation.
-- [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot, and **new**: a [generative-layers](tools/photo-parallax/generative-layers/NOTES.md) route for illustrations (an image model redraws the picture as layers; cards with micro-motion and particles; never for news photos).
+- [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot, and a [generative-layers](tools/photo-parallax/generative-layers/NOTES.md) route for illustrations (an image model redraws the picture as layers; cards with micro-motion and particles; never for news photos).
   - Depth from Depth Anything, Depth Pro 2 or an import; panoptic layers; background fill (OpenCV or SDXL).
   - A time-pure three.js page with dolly, truck, orbit, crane and vertigo moves at any aspect.
   - A commercial-safe path is marked.
@@ -226,6 +226,7 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
 - [`guides/reelforge-grammar/`](docs/guides/reelforge-grammar/NOTES.md): 101 After Effects-style techniques as seek-safe GSAP, 31 verified HyperFrames fragments, and a routing table from scene intent, intensity and mood (English guide to Korean sources).
 - [`guides/huashu-motion/`](docs/guides/huashu-motion/NOTES.md): rhythm, the camera as a budget, storyboard laws, UI demo patterns, mix ratios and render traps (English guide to Chinese sources).
 - [`guides/react-bits/`](docs/guides/react-bits/NOTES.md): using React Bits backgrounds and text effects in films (loop export, frame-exact capture, picks, licence limits); nothing copied.
+- [`guides/hyperframes-libraries/`](docs/guides/hyperframes-libraries/NOTES.md): **new.** Ten small effect libraries (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) and how to drive each frame-exactly in HyperFrames: what to seek, what to seed, and why physics is baked.
 
 **Film types**
 
@@ -287,6 +288,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 20 | 10 Dec | Notes on three small libraries (seeded maths and springs, perceptual colour and map zoom, waveform data); twelve of the sixteen in the list were already here |
 | 21 | 13 Dec | Notes for OpenMontage (agentic production pipelines), VoiceStudio (local cloning, TTS and dubbing with MCP) and Comfy Org's official ComfyUI MCP, from the GitHub Repo Offer Vault survey in the sibling agentic repo |
 | 22 | 13 Dec | A generative-layers route for 2.5D parallax from one illustration (banana3-25d-parallax), beside our depth-based photo pipeline |
+| 23 | 14 Dec | How to drive ten effect libraries inside HyperFrames frame-exactly (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) |
 
 ## Licences
 
