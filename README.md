@@ -49,6 +49,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | Skill | Makes |
 |---|---|
 | [`html-explainer-video`](skills/html-explainer-video/NOTES.md) | One-minute explainer films where the voice is the clock: every scene lands on its word, in any look and shape, rendered locally |
+| [`explainer-video`](skills/explainer-video/NOTES.md) | **new.** Explainer films from 132 ready style templates (maps, globes, data, science, paper cut-out; many after well-known channels), 16:9 and 9:16 at once, with an automatic text-clipping and overlap check and procedural sound |
 | [`animated-diagrams`](skills/animated-diagrams/NOTES.md) | Architecture, sequence, flowchart and code-walkthrough diagrams that animate, from text or an existing diagram; voice-over sync; Arabic RTL with mirrored flow |
 | [`anatomy`](skills/anatomy/NOTES.md) | Isometric explainer figures: a technical idea drawn as a real, detailed machine with live parts, WebGL light and a readout; records to video |
 | [`hairline`](skills/hairline/NOTES.md) | Isometric line figures that answer the pointer: one object, one gesture, one idea, in a single stroke; also turns an SVG logo into a live figure |
@@ -150,6 +151,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`effectcraft/`](tools/effectcraft/NOTES.md): an open After Effects-style compositor with an MCP server; alpha, watch.
 - [`motion-libraries/`](tools/motion-libraries/NOTES.md): Seeded noise and springs you can trust in a frame-exact film (pmndrs/math), perceptual colour fades and the smooth map zoom (d3-interpolate), and waveform data for audio on screen (BBC audiowaveform).
 - [`openshorts/`](tools/openshorts/NOTES.md): Long interviews and panels → reframed, captioned 9:16 clips, with two speakers stacked instead of shrunk; self-hosted with a local LLM so footage stays in-house.
+- [`rea-video/`](tools/rea-video/NOTES.md): **new.** Break a reference video down shot by shot: filmed, AI, 3D or code; caption timings, sound stems, cut rhythm; and a remake plan. Runs offline; keep the optional cloud vision model off for unpublished footage.
 - [`satori/`](tools/satori/NOTES.md): HTML and CSS → SVG/PNG with no browser, Arabic shaping included: carousel slides, thumbnails and title cards in bulk.
 - [`capcut-cli/`](tools/capcut-cli/NOTES.md): Claude builds an editable CapCut draft (cuts, word-timed captions, templates, translated versions) for a social editor to finish; local only, never `--cloud`.
 - [`flue/`](tools/flue/NOTES.md): A shell bridge into Premiere Pro, Photoshop, Illustrator, Audition and other apps' own scripting, where no MCP exists.
@@ -226,7 +228,7 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
 - [`guides/reelforge-grammar/`](docs/guides/reelforge-grammar/NOTES.md): 101 After Effects-style techniques as seek-safe GSAP, 31 verified HyperFrames fragments, and a routing table from scene intent, intensity and mood (English guide to Korean sources).
 - [`guides/huashu-motion/`](docs/guides/huashu-motion/NOTES.md): rhythm, the camera as a budget, storyboard laws, UI demo patterns, mix ratios and render traps (English guide to Chinese sources).
 - [`guides/react-bits/`](docs/guides/react-bits/NOTES.md): using React Bits backgrounds and text effects in films (loop export, frame-exact capture, picks, licence limits); nothing copied.
-- [`guides/hyperframes-libraries/`](docs/guides/hyperframes-libraries/NOTES.md): **new.** Ten small effect libraries (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) and how to drive each frame-exactly in HyperFrames: what to seek, what to seed, and why physics is baked.
+- [`guides/hyperframes-libraries/`](docs/guides/hyperframes-libraries/NOTES.md): Ten small effect libraries (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) and how to drive each frame-exactly in HyperFrames: what to seek, what to seed, and why physics is baked.
 
 **Film types**
 
@@ -247,6 +249,7 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
 - [`guides/blender-3d-toolchain/`](docs/guides/blender-3d-toolchain/NOTES.md): fourteen Claude × Blender and 3D asset projects: which step each serves, licence, whether it still works.
   - Blender MCP, Blender skills, build123d, Tripo, AutoRemesher, RetopoFlow, PyMeshLab, xatlas, Material Maker, ArmorPaint, meshoptimizer, glTF-Transform and more.
 - [`research/athemeroy/`](docs/research/athemeroy/NOTES.md): a study of 1,000+ agent-made videos, with a production brief, production paths, workflow analysis and data.
+- [`research/video-skills-catalogue/`](docs/research/video-skills-catalogue/NOTES.md): **new.** A 662-repo video-skill catalogue checked against this repo: the 16-skill head-to-head test, the biggest unreviewed repos by category and a shortlist for the next surveys.
 
 ## Using a skill
 
@@ -289,6 +292,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 21 | 13 Dec | Notes for OpenMontage (agentic production pipelines), VoiceStudio (local cloning, TTS and dubbing with MCP) and Comfy Org's official ComfyUI MCP, from the GitHub Repo Offer Vault survey in the sibling agentic repo |
 | 22 | 13 Dec | A generative-layers route for 2.5D parallax from one illustration (banana3-25d-parallax), beside our depth-based photo pipeline |
 | 23 | 14 Dec | How to drive ten effect libraries inside HyperFrames frame-exactly (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) |
+| 24 | 15 Dec | The explainer-video skill (132 style templates, dual-aspect layout gate), notes for rea-video (reverse-engineer a reference video), the generative parallax route updated with alignment, pixel grafting and six camera presets, and a gap list from a 662-repo video-skill catalogue |
 
 ## Licences
 

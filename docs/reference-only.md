@@ -6,7 +6,7 @@ These are the useful things found while surveying the source repos ([`../SOURCES
 
 To unlock any item, open an issue on the upstream repo asking the author to add a licence (MIT or Apache-2.0).
 
-Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22), 1 December 2026 (sections 23 and 24), 7 December 2026 (section 25), 8 December 2026 (section 26) and 10 December 2026 (section 27). PDoomVideo was rechecked on 21 October: same commit, still no licence.
+Commit hashes are the versions surveyed on 6 October 2026 (sections 1–4), 21 October 2026 (sections 5–6), 22 October 2026 (sections 7–11), 31 October 2026 (section 12), 14 November 2026 (section 13), 15 November 2026 (section 14), 26 November 2026 (section 21), 29 November 2026 (section 22), 1 December 2026 (sections 23 and 24), 7 December 2026 (section 25), 8 December 2026 (section 26), 10 December 2026 (section 27) and 15 December 2026 (section 28). PDoomVideo was rechecked on 21 October: same commit, still no licence.
 
 ---
 
@@ -414,3 +414,13 @@ A 16-repo list ("brief → block out → animate → add effects → mix → del
 | anime.js, Motion Canvas, three-mesh-bvh, gl-react, Bullet Physics, Tone.js, ffmpeg.wasm | Reviewed in section 21 (row 140); nothing has changed our reasons |
 | three.js, React Postprocessing, FFmpeg, Blender | Used throughout the repo |
 | [pixijs-userland/pixi-viewport](https://github.com/pixijs-userland/pixi-viewport) @ `7828ff1` (MIT) | A pan/zoom/drag camera for interactive PixiJS apps; no skill here uses PixiJS, and for a scripted camera over a 2-D scene `d3-interpolate`'s `interpolateZoom` (in `tools/motion-libraries/`) does the job in any renderer |
+
+## 28. Twenty-fourth survey: reviewed, not copied
+
+Three links (15 December 2026). Rows 198–202 of SOURCES.md. The explainer-video skill is copied, rea-video has notes, and the banana3 parallax route was brought up to date; these parts were left out.
+
+| Item | Status |
+|---|---|
+| [zhenbai123/GPT-code-video-skills](https://github.com/zhenbai123/GPT-code-video-skills) @ `ef323ef` (MIT, with an Apache-2.0 notice) | A router skill (`video-code-studio`, Chinese) with three parts: a **662-repo catalogue** (from awesome-claude-video-skills), a **video reverse-engineering workflow adapted from rea-video**, and a generic code-to-video SOP. The catalogue became [`docs/research/video-skills-catalogue`](research/video-skills-catalogue/NOTES.md) (names, stars, licences and test results only); for reverse engineering use the original, [`tools/rea-video`](../tools/rea-video/NOTES.md). Its `reverse_video_probe.py` (ffmpeg shot cuts and key-frame sheets) is a thin version of rea-video's CLI |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) engine @ `94d8889` | The runtime, 132 style templates, renderer, audio scripts and an Antigravity MCP studio. Not copied: the skill clones it on first use, and it is about 12 MB of code plus 104 MB of demo pages. Its `tts_align.py` uses edge-tts (see the skill's notes) |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) code @ `651aa44` (Apache-2.0) | Installs with pip from GitHub; notes only |

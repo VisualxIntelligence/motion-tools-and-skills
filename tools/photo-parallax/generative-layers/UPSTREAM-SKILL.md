@@ -7,18 +7,20 @@ description: >-
   isolated `YYYYMMDD_HHMMSS` working directory per task, dynamically analyzes
   visual depth planes (3-6 layers) and VFX pitfalls, saves full layer prompts
   (`prompts.md` and `prompts.json`), splits layers in batches of up to 3 as
-  native 4-channel RGBA PNGs, verifies alignment/alpha channels, and renders a
-  60fps true-perspective 2.5D MP4 video with custom micro-motion and atmospheric
-  FX. Use whenever the user sends an image and asks to analyze how to split
-  layers, decompose with Nano Banana 3, or turn one flat image into a 2.5D
-  parallax video.
+  native 4-channel RGBA PNGs, runs ECC sub-pixel alignment + Original Pixel
+  Grafting + SSIM/diff-heatmap quantitative QA with visual self-repair, and
+  renders a multiprocess-accelerated 60fps multi-plane perspective 2.5D MP4
+  across 6 cinematic camera presets (`figure8_loop`, `aerial_roll`, `push_in`,
+  `pull_out`, `pan_drift`, `dolly_zoom`) plus smooth Cubic Bezier flight arcs. Use whenever the user sends an image and asks to
+  analyze how to split layers, decompose with Nano Banana 3, or turn one flat
+  image into a 2.5D parallax video.
 ---
 
 # Banana 3 → 2.5D Parallax Video Skill
 
-Turn ONE flat illustration or photo into a studio-grade, zero-AI-morphing **60fps 2.5D parallax MP4** using parallel native RGBA layer decomposition via Antigravity's built-in `image-generator` (`gemini-nano-banana-3`).
+Turn ONE flat illustration or photo into a **60fps multi-plane perspective 2.5D parallax MP4** using batched native RGBA layer decomposition (`gemini-nano-banana-3`), **Original Pixel Grafting** for mathematically verified subject fidelity, and a multiprocess OpenCV + FFmpeg 3D camera renderer.
 
-Every run gets its own timestamped directory named **`YYYYMMDD_HHMMSS`** (e.g. `20261209_235512`), preserves all generated prompts, verifies every RGBA alpha channel, and renders a verified 60fps seamless-loop MP4.
+Every run gets its own timestamped directory named **`YYYYMMDD_HHMMSS`** (e.g. `20261209_235512`), preserves all generated prompts and raw layer backups, runs automated alignment + SSIM/diff-heatmap QA, and renders a verified 60fps MP4.
 
 ## Directory Convention
 
@@ -28,12 +30,13 @@ Default task root (override with `--base-dir` if the user specifies another dire
 ```text
 YYYYMMDD_HHMMSS/
 ├── original_raw.<ext>        # Exact user-supplied source image
-├── original_clean.png        # Auto-cropped borderless artwork (used for splitting)
+├── original_clean.png        # Auto-cropped borderless artwork (used for splitting & pixel grafting)
 ├── prompts.md                # Saved depth analysis + One-Shot & Per-Layer English prompts
 ├── prompts.json              # Machine-readable prompt & layer specification
-├── scene_config.json         # Z-depths, painter order, micro-motion, camera & FX config
-├── layers/                   # L1.png .. LN.png (L1 opaque plate; L2..LN native RGBA PNGs)
-├── qa/                       # qa_layers_composite.png & qa_video_keyframes.png
+├── scene_config.json         # Z-depths, painter order, micro-motion, camera preset & FX config
+├── layers_raw/               # Untouched raw Nano Banana 3 outputs (auto-backed up)
+├── layers/                   # Verified, aligned & pixel-grafted L1.png .. LN.png
+├── qa/                       # qa_layers_composite.png, qa_diff_heatmap.png, qa_detail_crops.png, qa_video_keyframes.png
 └── output/                   # parallax_25d_60fps.mp4
 ```
 
@@ -82,34 +85,57 @@ Antigravity's built-in `image-generator` (`gemini-nano-banana-3`) outputs **1 fi
 - Enforce pixel-locked alignment: `Preserve exact original framing, perspective, lighting, brushwork, and exact pixel coordinates—do not crop, zoom, pan, add borders, or shift any element.`
 - **Quota / Capacity Handling (Fail-Fast)**: If any subagent returns `HTTP 429 RESOURCE_EXHAUSTED` or `HTTP 503 UNAVAILABLE`, **immediately stop launching remaining batches** and do **not** retry in a loop. Save whatever layers succeeded into `layers/`, report the exact quota status clearly, and point the user to `<task_dir>/prompts.md` and `<task_dir>/layers/` so they can split remaining layers on the web and drop them into `layers/` to resume seamlessly.
 
-### Step 4 — Collect, Verify Alpha Channels & Visual QA
-Once all layers are available, copy them into `<task_dir>/layers/` (`L1.png`, `L2.png`, ...) and run [verify_layers.py](./scripts/verify_layers.py):
+### Step 4 — Automated Alignment, Original Pixel Grafting & Agent Visual Self-Repair Loop
+Once all layers are copied into `<task_dir>/layers/` (`L1.png`, `L2.png`, ...), run [verify_layers.py](./scripts/verify_layers.py):
 
 ```bash
 python "<SKILL_DIR>/scripts/verify_layers.py" --task-dir "<task_dir>"
 ```
 
-1. Confirm `L2..LN` have genuine `RGBA` mode with `alpha == 0` transparency.
-2. Visually inspect `<task_dir>/qa/qa_layers_composite.png` to confirm:
-   - The `Re-Composited` panel matches `original_clean.png` with zero misalignment or halos.
-   - Check **painter's order**: if a framing element has a cutout notch carved around the hero subject, place it **behind** the hero in `scene_config.json` so camera parallax never exposes a gap.
+What `verify_layers.py` does automatically (non-destructively backing up raw AI layers to `layers_raw/`):
+1. **Alpha Integrity Check**: Verifies `L2..LN` have genuine `RGBA` transparency (`alpha == 0`).
+2. **Sub-Pixel ECC Alignment**: Detects and corrects translation / minor scale drift `(dx, dy, scale)` of every layer against `original_clean.png` on unoccluded visible regions.
+3. **Uniform Tone Lock + Original Pixel Grafting** *(disable with `--no-graft` if unwanted)*:
+   - Applies robust gain/bias tone alignment across `L1..LN` so hidden inpainted background pixels match original exposure with zero parallax seams.
+   - Grafts exact original RGB pixels from `original_clean.png` onto unoccluded opaque subject interiors (`L2..LN`), locking faces, eyes, and fine brushwork directly to the source artwork while keeping Nano Banana 3's soft alpha edges and occluded inpainting.
+4. **Quantitative Fidelity & Visual Diagnostics**: Computes before/after `SSIM`, `PSNR`, `MAE`, and `P99` error (overall + foreground subject mask), locates the top-3 error hotspots (`top_error_hotspots`), and outputs three QA sheets:
+   - `qa/qa_layers_composite.png` (Original + L1..LN + Final Re-Composite)
+   - `qa/qa_diff_heatmap.png` (4× amplified diff heatmap with cyan hotspot boxes)
+   - `qa/qa_detail_crops.png` (1:1 pixel zoom-in comparison: Original vs Raw vs Final)
 
-### Step 5 — Author `scene_config.json` & Render 60fps 2.5D MP4
+**Agent Visual Self-Repair Loop (Max 2 Targeted Retries):**
+- Always inspect `verdict` (`PASS` / `WARN` / `FAIL`), `subject_fidelity_final.ssim`, and visually read `qa_layers_composite.png`, `qa_diff_heatmap.png`, and `qa_detail_crops.png`:
+  - **Missing transparency or major dropped/hallucinated object** (`verdict == "FAIL"`, or a hotspot in `qa_diff_heatmap.png` shows a missing/ghosted element): identify the exact layer and normalized region (`bbox_norm`), refine ONLY that single layer's prompt, re-extract that one layer, copy it to `layers/`, and re-run `verify_layers.py` (idempotent hash tracking automatically detects the fresh layer). Stop after at most 2 targeted retries.
+  - **Painter's Order vs. Cutout Notches**: if a framing element has a cutout notch carved around the hero subject, place it **behind** the hero in `scene_config.json` so camera parallax never exposes a gap.
+
+### Step 5 — Vision-Directed Auto-Camera Selection, `scene_config.json` & 60fps Render
 Write `<task_dir>/scene_config.json` configuring:
+- **Vision-Directed Auto-Camera Selection (`camera.preset` — 6 built-in presets, or `--camera <preset>`)**:
+  - **If the user explicitly names a camera move**, strictly follow the user's choice.
+  - **If the user does NOT specify a camera move**, DO NOT blindly default to `figure8_loop`. Visually analyze the image's composition, subject pose, and edge framing first, select the single most cinematic preset below, and briefly explain why in your delivery:
+    - **Airborne / flying subject or sky vortex** → `aerial_roll` *(drone-chase banking roll keeping hero centered)*, OR `pull_out` + per-layer `motion.flight` + `"dissolve_loop_frac": 0.12` when the subject clearly flies toward a distant sky/vortex focal point.
+    - **Centered hero subject + grand distant sky/mountains/moon/cityscape** → `dolly_zoom` *(Hitchcock Vertigo; set `dolly_zoom_lock_z` to the hero layer's `z` so hero stays constant size while background expands +45%–65%)*.
+    - **Deep corridor / forest path / street / strong vanishing-point leading lines** → `push_in` *(Steadicam dolly push along Z)*.
+    - **Wide panorama / coastline / layered cityscape** → `pan_drift` *(wide 3D lateral track with counter-yaw; **Edge Guard**: if close foreground props like a house or bushes touch the left/right frame edges, either reduce `amp_x` to `<= 36` + raise `base_zoom >= 1.22` or pick `push_in` / `dolly_zoom` instead so cutout edges never pull inside the viewport)*.
+    - **Tight close-up needing an establishing reveal** → `pull_out`.
+    - **Quiet portrait, grounded intimate scene, or explicit seamless wallpaper loop request** → `figure8_loop` *(seamless 3D sway)*.
+  - *(Looping rule: set `"ping_pong": true` for pure camera moves when looping is desired, or `"dissolve_loop_frac": 0.12` for one-way flying subjects using `motion.flight` so characters never awkwardly fly backwards. See [prompting-and-depth-guide.md](./references/prompting-and-depth-guide.md) for the Cubic Bezier `motion.flight` schema.)*
 - **3D Depth Intensity Preset (`depth_intensity`: `low` / `medium` / `high` — DEFAULT: `medium`)**:
   - **`low`（低 · 克制微动）**：gentle editorial drift (`amp_x: 24`, `amp_y: 8`, `dolly_z: 36`, `yaw_deg: -0.9`, `base_zoom: 1.10`, `L1 blur_sigma: 0.6`). Best for grounded portraits with tight framing.
   - **`medium`（中 · 默认 · 平衡电影感）**：classic balanced 2.5D depth (`amp_x: 44`, `amp_y: 14`, `dolly_z: 68`, `yaw_deg: -1.55`, `base_zoom: 1.14`, `L1 blur_sigma: 1.0`). Use `medium` by default unless the user specifies `low` or `high`.
-  - **`high`（高 · 强立体感）**：dramatic stereoscopic parallax (`amp_x: 68`, `amp_y: 22`, `dolly_z: 105`, `yaw_deg: -2.2`, `base_zoom: 1.22`, `L1 blur_sigma: 1.5`; always ensure sufficient `base_zoom` so zero black edges ever pull into frame).
-- Output resolution (`1080×1920` for `9:16`, `1080×1620` for `2:3`, `1920×1080` for `16:9`, etc.), `fps: 60`, `duration: 8.0` (seamless loop), `focal_length`.
+  - **`high`（高 · 强立体感）**：dramatic stereoscopic parallax (`amp_x: 68`, `amp_y: 22`, `dolly_z: 105`, `yaw_deg: -2.2`, `base_zoom: 1.22`, `L1 blur_sigma: 1.5`).
+- Output resolution (`1080×1920` for `9:16`, `1080×1620` for `2:3`, `1920×1080` for `16:9`, etc.), `fps: 60`, `duration: 8.0`, `focal_length`.
 - Per-layer `file`, `z` (larger Z = farther, slower parallax), `blur_sigma` (optical DOF on L1 only), and living micro-motion (`bob_x`, `bob_y`, `rot_deg`, `rot_pivot`, `alpha_pulse`).
 - Optional atmospheric FX (`embers`, `fairy_motes`, `stars`, `rain`, or `none`).
 
-Run [render_25d_parallax.py](./scripts/render_25d_parallax.py):
+Run [render_25d_parallax.py](./scripts/render_25d_parallax.py) *(automatically uses multiprocessing up to 8 workers + border-safe auto-zoom guard)*:
 
 ```bash
 python "<SKILL_DIR>/scripts/render_25d_parallax.py" --config "<task_dir>/scene_config.json"
+# Optional: override camera preset or worker count
+python "<SKILL_DIR>/scripts/render_25d_parallax.py" --config "<task_dir>/scene_config.json" --camera dolly_zoom --workers 8
 ```
 
 ### Step 6 — Visual Keyframe Inspection & Delivery
-1. Visually inspect `<task_dir>/qa/qa_video_keyframes.png` (`0.0s`, `2.0s`, `4.0s`, `6.0s`) to verify crisp 3D depth separation, zero black borders, and smooth micro-motion.
-2. Deliver links to `output/parallax_25d_60fps.mp4`, `prompts.md`, and the QA contact sheets.
+1. Visually inspect `<task_dir>/qa/qa_video_keyframes.png` to verify crisp 2.5D depth separation, zero black borders, and smooth camera motion.
+2. Deliver links to `output/parallax_25d_60fps.mp4`, `prompts.md`, quantitative fidelity scores (`SSIM` / `MAE`), and the QA contact sheets.
