@@ -57,6 +57,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`video-production-skills`](skills/video-production-skills/NOTES.md) | Eleven editorial skills: evidence-linked script, shot plan, explainer-motion brief, voice and caption sync, cover, release QA |
 | [`lower-thirds`](skills/lower-thirds/NOTES.md) | Transparent lower thirds as ProRes 4444 / VP9 alpha, with alpha and title-safe checks |
 | [`social-media-research`](skills/social-media-research/NOTES.md) | Research before production: outlier posts, trends, transcripts, comments and competitor teardowns across TikTok, Instagram, YouTube, LinkedIn and X (ScrapeCreators API key) |
+| [`treg-skills`](skills/treg-skills/NOTES.md) | **new.** AI talking-head ads and AIGC shorts in six approval-gated stages, fast UGC hook clips, a last-few-hours scroll of what's posted on a topic (for news explainers), and a brand's content teardown, all through the treg pay-per-call gateway |
 | [`cinematic-video`](skills/cinematic-video/NOTES.md) | Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
 | [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
 | [`vox-director`](skills/vox-director/NOTES.md) | Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
@@ -187,6 +188,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
 - [`openmontage/`](tools/openmontage/NOTES.md): An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
 - [`waoowaoo/`](tools/waoowaoo/NOTES.md): a self-hosted AI film workspace (brief, references, generated images and video on one canvas, models through OpenRouter); preview, Elastic License 2.0.
+- [`treg/`](tools/treg/NOTES.md): one pay-per-call wallet for Seedance 2.5, Veo 3.1, Kling v3, Wan 3.0, Runway Aleph, Sora 2 Pro, FLUX Video Upscale, Lyria music, Fish Audio voices and Gemini video understanding (automatic film QA), with listed prices and `treg host` for reference files.
 
 Beat detection, cut detection, green-screen keying, SFX mixing and a synth score also live inside the skills (listed in [`tools/README.md`](tools/README.md)).
 
@@ -293,6 +295,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 22 | 13 Dec | A generative-layers route for 2.5D parallax from one illustration (banana3-25d-parallax), beside our depth-based photo pipeline |
 | 23 | 14 Dec | How to drive ten effect libraries inside HyperFrames frame-exactly (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) |
 | 24 | 15 Dec | The explainer-video skill (132 style templates, dual-aspect layout gate), notes for rea-video (reverse-engineer a reference video), the generative parallax route updated with alignment, pixel grafting and six camera presets, and a gap list from a 662-repo video-skill catalogue |
+| 25 | 16 Dec | treg, the pay-per-call gateway: four skills (AI UGC ads and AIGC shorts, UGC hooks, doomscroll for news, growth and content teardowns) and notes mapping its video, image, voice and music models with prices; its gateway and research skills went to the sibling agentic repo |
 
 ## Licences
 
@@ -323,6 +326,7 @@ English translations of copied material stay under that material's upstream lice
 | MIT | Fifteenth survey: blender-art-direction (© blender-skills contributors), threejs-vfx-kit (© Majid Manzarpour) |
 | MIT + use permission | Herk Edit Kit: MIT (© Nate Herk) for the original kit, the Herk Edit Kit Use Permission for its pipeline resources |
 | Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`) |
+| Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |
 | Public domain (Unlicense) | The auto-editor skills |
 | CC0 | The motion-token files |
 | CC BY 4.0 | The athemeroy research and the adapted case list |
