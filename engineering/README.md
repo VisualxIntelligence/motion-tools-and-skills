@@ -10,8 +10,9 @@ Everything here is a **study or a visualisation**. Nothing gives engineering, co
 |---|---|---|---|
 | [`build-sequence-film`](skills/build-sequence-film/NOTES.md) | A film of a building going up element by element in build order (foundations, frame by storey, envelope behind it, roof), one isometric take, line drawing that warms into colour; 16:9 or 9:16, deterministic frames | three.js page with `renderFrame(t)`, Playwright, ffmpeg | Node 20+, ffmpeg, Chromium; a GLB with one named mesh per element |
 | [`brief-to-ifc`](skills/brief-to-ifc/NOTES.md) | A brief written as numbers → a native IFC4 model (storeys, grid, footings, columns, beams, slabs, core, facade with windows in real openings, parapets) that opens in Revit and Archicad, plus a named GLB for films; schema-validated | Python, IfcOpenShell | Python 3.10+, `pip install ifcopenshell numpy trimesh` |
+| [`factory`](skills/factory/NOTES.md) | A one-line factory or production line ("a bakery that bakes 10,000 croissants an hour") → one HTML page: a tilt-shift 3D miniature of the line driven by a real discrete event simulation (cycle times, batches, buffers, shifts, breakdowns, scrap), with a HUD for throughput, takt, WIP, utilisation and the bottleneck; click a station to add a machine and watch the bottleneck move; records to MP4 frame by frame | three.js r185 (bundled), pure-JS simulation, Playwright, ffmpeg | Node 20+; Playwright and ffmpeg for stills and video |
 
-Both skills install like the others: copy the folder into `~/.claude/skills/` (see [`../skills/README.md`](../skills/README.md#installing-a-skill)). Used together, they go from a brief to a build film in minutes:
+The skills install like the others: copy the folder into `~/.claude/skills/` (see [`../skills/README.md`](../skills/README.md#installing-a-skill)). Used together, they go from a brief to a build film in minutes:
 
 ```bash
 python skills/brief-to-ifc/scripts/brief_to_ifc.py plan.json out/model.ifc --glb out/model.glb
@@ -29,6 +30,7 @@ node render.mjs timeline && node render.mjs stills && node render.mjs film
 ## Elsewhere in the repo
 
 - [`../skills/blender-agent-skills/`](../skills/blender-agent-skills/NOTES.md): `blender-environment-kits`, `blender-time-of-day`, `blender-weather-fx`, `blender-lighting-lookdev` and the `unreal` export presets, for photoreal building shots.
+- [`../skills/teardown/`](../skills/teardown/NOTES.md): a real machine (a lift drive, a louvre linkage, a crane) as a 3D simulator you can take apart, with a film and score.
 - [`../tools/blender-mcp/`](../tools/blender-mcp/NOTES.md): Claude in a live Blender, the open-source route to "building by prompt".
 - [`../tools/mesh-pipeline/`](../tools/mesh-pipeline/NOTES.md): code-CAD props, mesh cleanup and LODs for heavy models.
 - [`../docs/guides/blender-3d-toolchain/`](../docs/guides/blender-3d-toolchain/NOTES.md): Building Tools (a Blender add-on for quick buildings) and the rest of the 3D toolchain.
