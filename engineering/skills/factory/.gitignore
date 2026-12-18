@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+shots/
+*.mp4
+!.github/assets/*.mp4
+*.tmp
