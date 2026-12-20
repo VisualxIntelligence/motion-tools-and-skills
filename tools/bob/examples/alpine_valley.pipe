@@ -1,0 +1,8 @@
+# Alpine valley in daylight: every realism feature together. Ridged terrain with the alpine
+# shader, a physical sky with a high sun and height fog for aerial perspective.
+range = terrain(220, 220, 26, res=300, seed=11, ridged=true, falloff=0.18, flat=(0, -40, 18)) | mat("alpine", snow=15)
+lake = box(50, 50, 0.02, at=(0, -40, -0.3)) | mat(color=(0.01, 0.03, 0.04), roughness=0.02)
+world(physical=1, sun=(-0.5, 0.6, 0.55), fog=0.003, fog_height=12)
+render(ground=false)
+camera((10, -100, 14), (0, 20, 10), fov=55)
+render(size=(640, 400), spp=32, exposure=-0.3)

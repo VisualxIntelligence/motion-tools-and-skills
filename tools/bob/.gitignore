@@ -1,0 +1,17 @@
+target/
+*.glb
+*.png
+!docs/**/*.png
+.claude/
+third_party/
+bazel-*
+user.bazelrc
+MODULE.bazel.lock
+__pycache__/
+bench/photoreal/hdr/
+_scene_*.pipe
+docs/render_compare/results.json
+examples/textures/*.hdr
+
+# Equal-time comparison outputs
+docs/render_compare/equal_time/out/

@@ -1,0 +1,19 @@
+# Sneaker: a spline footprint sole with tread, an upper lofted through cross-sections from
+# heel to a rounded toe, a collar, laces and eyelets.
+smooth(40)
+_foot = spline([(0, -0.05), (0.03, -0.045), (0.06, -0.04), (0.12, -0.042), (0.2, -0.05), (0.25, -0.045), (0.28, -0.02), (0.285, 0.01), (0.27, 0.035), (0.22, 0.05), (0.15, 0.04), (0.08, 0.035), (0.02, 0.038), (-0.01, 0.02), (-0.015, -0.015)], 6, closed=true)
+sole = extrude2d(_foot, 0, 0.03)
+  | cut(box(0.012, 0.2, 0.01, at=[(0.02 + 0.025 * i, 0, 0) for i in range(11)]))
+  | mat("rubber", color=(0.92, 0.92, 0.9))
+# cross-section at x: width w (half), height h above the sole, centre y0; a rounded arch
+def sec(x, w, h, y0) = [(x, y0 + w * cos(radians(a)), 0.025 + h * max(sin(radians(a)), 0) ** 0.6) for a in range(-20, 201, 10)]
+upper = loft([sec(-0.008, 0.03, 0.07, -0.005), sec(0.03, 0.04, 0.085, -0.004), sec(0.08, 0.042, 0.08, -0.003), sec(0.14, 0.046, 0.06, 0.0), sec(0.2, 0.048, 0.045, 0.0), sec(0.25, 0.04, 0.035, 0.005), sec(0.275, 0.022, 0.025, 0.01), [(0.283, 0.01, 0.035)]])
+  | cut(sphere(0.045, segs=48, at=(0.05, -0.004, 0.115)) | scale(1.4, 0.75, 0.6) | move(-0.02, 0, 0.04))
+  | mat("fabric", color=(0.1, 0.25, 0.6))
+laces = [tube(spline([(0.1 + 0.022 * i, -0.032, 0.1 - 0.009 * i), (0.1 + 0.022 * i, 0, 0.104 - 0.009 * i), (0.1 + 0.022 * i, 0.032, 0.1 - 0.009 * i)], 4), 0.0025, segs=8) for i in range(5)]
+  | mat("fabric", color=(0.95, 0.95, 0.95))
+
+light("area", at=(-0.6,-0.8,1), look=(0.13, 0, 0.04), size=2, power=25.1, color=(1.0, 0.97, 0.92))
+light("area", at=(0.8, 0.3, 0.5), look=(0.13, 0, 0.04), size=0.5, power=3, color=(0.85, 0.9, 1.0))
+camera((0.38, -0.32, 0.25), (0.13, 0, 0.04), fov=35)
+render(size=(640, 480), spp=64)

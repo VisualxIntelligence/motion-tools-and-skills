@@ -1,0 +1,13 @@
+# Material comparison: metal, plastic, glass, plus rough gold and ceramic.
+# Lit by a large soft key light, a rim light and a gentle sky.
+smooth(40)
+metal   = sphere(0.5, segs=64, rings=32, at=(-1.65, 0, 0.5)) | mat("chrome")
+plastic = sphere(0.5, segs=64, rings=32, at=(-0.55, 0, 0.5)) | mat("plastic", color=(0.8, 0.12, 0.1))
+glass   = sphere(0.5, segs=64, rings=32, at=(0.55, 0, 0.5)) | mat("glass")
+gold    = sphere(0.5, segs=64, rings=32, at=(1.65, 0, 0.5)) | mat("gold", roughness=0.35)
+ground(color=(0.9, 0.9, 0.9), shader="checker", color2=(0.25, 0.25, 0.27), scale=2, roughness=0.5)
+world(top=(0.55, 0.65, 0.85), horizon=(0.9, 0.9, 0.92), bottom=(0.2, 0.2, 0.2), strength=0.6)
+light("area", at=(-2.5, -3.0, 3.5), look=(0, 0, 0.4), size=2.0, power=250)
+light("area", at=(3.0, 2.0, 2.0), look=(0, 0, 0.5), size=1.0, power=80, color=(0.8, 0.88, 1.0))
+camera((0, -5.2, 1.7), (0, 0, 0.45), fov=38)
+render(size=(640, 360), spp=64, bounces=8)

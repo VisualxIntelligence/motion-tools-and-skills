@@ -1,0 +1,18 @@
+# Night scene lit only by emitters: a neon ring and bar (emissive meshes),
+# a spot light on a ceramic pawn, a warm point light and a soft area light.
+smooth(35)
+wall = box(10, 0.3, 5, at=(0, 2.2, 0), z0=0) | mat(color=(0.35, 0.36, 0.4), roughness=0.85, shader="brick", color2=(0.18, 0.18, 0.2), scale=3, bump=0.4)
+ring = torus(0.8, 0.05) | rot(90, 0, 0) | move(-1.6, 1.9, 1.6) | mat("neon", color=(1.0, 0.15, 0.55), emission=4)
+bar  = box(1.6, 0.08, 0.08, at=(1.4, 1.95, 2.1)) | mat("neon", color=(0.1, 0.8, 1.0), emission=4)
+bar2 = box(1.1, 0.08, 0.08, at=(1.15, 1.95, 1.8)) | mat("neon", color=(0.1, 0.8, 1.0), emission=4)
+body = revolve([(0.33, 0.0), (0.33, 0.1), (0.28, 0.1), (0.14, 0.35), (0.10, 0.70), (0.18, 0.70), (0.18, 0.78), (0.10, 0.78), (0.10, 0.85)], segs=64) | mat("ceramic")
+head = sphere(0.19, segs=48, rings=24, at=(0, 0, 0.99)) | mat("ceramic")
+orb = sphere(0.25, segs=48, rings=24, at=(1.4, 0.2, 0.25)) | mat("glass")
+cube = box(0.5, 0.5, 0.5, at=(-1.4, 0.1, 0), z0=0) | rot(0, 0, 25, origin=(-1.4, 0.1, 0)) | mat("copper", roughness=0.25)
+ground(color=(0.08, 0.08, 0.09), roughness=0.18, clearcoat=0.5)
+light("spot", at=(0.3, -1.2, 3.2), look=(0, 0, 0.5), power=600, angle=30, blend=0.3, color=(1.0, 0.95, 0.85))
+light("point", at=(2.6, -0.6, 0.6), power=40, radius=0.05, color=(1.0, 0.55, 0.2))
+light("area", at=(-3.0, -1.5, 2.5), look=(-1.4, 0.1, 0.3), size=1.0, power=60, color=(0.6, 0.7, 1.0))
+world(color=(0.004, 0.005, 0.01))
+camera((0.4, -4.6, 1.6), (0, 0.6, 1.0), fov=45)
+render(size=(640, 400), spp=128, bounces=8)

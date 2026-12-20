@@ -1,0 +1,21 @@
+# Gear train: three meshing spur gears with true involute teeth, written as a reusable def.
+# gear_pts(z, m) is the outline of a z-tooth gear of module m (pitch radius m*z/2, 20 deg pressure).
+_pa = radians(20)
+_n = 6
+def inv(t) = tan(t) - t
+def flank(rb, ra, i, side, c) = [(rb * sqrt(1 + u * u) * cos(c + side * (u - atan(u))), rb * sqrt(1 + u * u) * sin(c + side * (u - atan(u)))) for u in [sqrt((ra / rb) ** 2 - 1) * j / _n for j in (range(_n + 1) if side > 0 else range(_n, -1, -1))]]
+def tooth(z, m, k) = flank(m * z / 2 * cos(_pa), m * z / 2 + m, k, 1, 2 * pi * k / z - pi / (2 * z) - inv(_pa)) + flank(m * z / 2 * cos(_pa), m * z / 2 + m, k, -1, 2 * pi * k / z + pi / (2 * z) + inv(_pa)) + [((m * z / 2 - 1.25 * m) * cos(2 * pi * (k + 0.5) / z), (m * z / 2 - 1.25 * m) * sin(2 * pi * (k + 0.5) / z))]
+def gear_pts(z, m) = [p for k in range(z) for p in tooth(z, m, k)]
+def gear(z, m, h, bore) = extrude2d(gear_pts(z, m), 0, h) | cut(cyl(bore, 3 * h, segs=48, z0=-h)) | smooth(30)
+_m = 0.004
+big = gear(40, _m, 0.012, 0.008)
+  | cut(cyl(0.022, 0.1, segs=48, z0=-0.05, at=[(0.045 * cos(radians(a)), 0.045 * sin(radians(a)), 0) for a in range(0, 360, 60)]))
+  | mat("brass")
+mid = gear(20, _m, 0.012, 0.006) | rot(0, 0, 9) | move(_m * 30, 0, 0) | mat("steel")
+small = gear(12, _m, 0.012, 0.004) | move(_m * 30, _m * 16, 0) | mat("copper")
+shafts = [cyl(0.008, 0.04, segs=32, z0=-0.014), cyl(0.006, 0.04, segs=32, z0=-0.014, at=(_m * 30, 0, 0)), cyl(0.004, 0.04, segs=32, z0=-0.014, at=(_m * 30, _m * 16, 0))] | mat("chrome")
+
+light("area", at=(-0.3,-0.4,0.6), look=(0.06, 0.015, 0), size=2, power=7.9, color=(1.0, 0.97, 0.92))
+light("area", at=(0.5, 0.2, 0.4), look=(0.06, 0.015, 0), size=0.5, power=3, color=(0.85, 0.9, 1.0))
+camera((0.12, -0.2, 0.22), (0.06, 0.015, 0), fov=40)
+render(size=(640, 480), spp=64)

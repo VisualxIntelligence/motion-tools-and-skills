@@ -1,0 +1,9 @@
+# Physical sky at sunset: single Rayleigh + Mie scattering lit by the sun through the air, so
+# the zenith stays blue while the horizon glows orange and the sun light turns warm. Height
+# fog (fog_height=) takes its colour from the sky, so distant ranges fade into blue haze.
+range = terrain(160, 160, 14, res=300, seed=5, ridged=true, falloff=0.15, flat=(0, -45, 12)) | mat("alpine", snow=7)
+lake = box(40, 40, 0.02, at=(0, -45, -0.1)) | mat(color=(0.01, 0.03, 0.04), roughness=0.03)
+world(physical=1, sun=(0.8, 0.9, 0.06), fog=0.015, fog_height=5)
+ground(color=(0.12, 0.16, 0.07), roughness=0.9)
+camera((-6, -76, 7), (0, 0, 6), fov=60)
+render(size=(640, 400), spp=32, exposure=0.5)

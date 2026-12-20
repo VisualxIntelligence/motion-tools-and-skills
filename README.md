@@ -166,6 +166,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 
 - [`blender-mcp/`](tools/blender-mcp/NOTES.md): setup notes for the MCP server that lets Claude drive an open Blender (installed with uv, not copied), with its telemetry and safe-mode settings.
 - [`mesh-pipeline/`](tools/mesh-pipeline/NOTES.md): our own tested scripts for generated and scanned meshes outside Blender.
+- [`bob/`](tools/bob/NOTES.md): **new.** a headless modeller and path tracer for agents: a short script → checked parts → product shots, turntable GIFs and GLB/STL, with an MCP server and a Blender importer.
   - Tripo text/image → GLB, and a build123d code-CAD prop.
   - PyMeshLab cleanup, xatlas UVs and meshoptimizer LOD chains.
 - [`mixamo-retarget/`](tools/mixamo-retarget/NOTES.md): human joints → animated Mixamo character GLB, in numpy, without Blender.
@@ -302,6 +303,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 24 | 15 Dec | The explainer-video skill (132 style templates, dual-aspect layout gate), notes for rea-video (reverse-engineer a reference video), the generative parallax route updated with alignment, pixel grafting and six camera presets, and a gap list from a 662-repo video-skill catalogue |
 | 25 | 16 Dec | treg, the pay-per-call gateway: four skills (AI UGC ads and AIGC shorts, UGC hooks, doomscroll for news, growth and content teardowns) and notes mapping its video, image, voice and music models with prices; its gateway and research skills went to the sibling agentic repo |
 | 26 | 18 Dec | Teardown (real machines as 3D simulators you take apart, with a film and score), SeeCode (animated diagrams in 45 types with MP4 export) and, in `engineering/`, Factory (a factory line as a tilt-shift miniature on a real event simulation); tinycharts reviewed (non-commercial), Anatomy rechecked (unchanged); a skill factory went to the sibling agentic repo |
+| 27 | 20 Dec | Bob (a headless 3D modeller and path tracer for agents, with its skill, MCP server, Blender importer and examples); Freefall (a voice and screen agent) went to the sibling agentic repo as notes |
 
 ## Licences
 
@@ -331,6 +333,7 @@ English translations of copied material stay under that material's upstream lice
 | MIT | ai-camera-control (© Sirio Berati; see its `NOTICE.md` for the CC0 rig, the camera curves and Remotion), Flexoki (© Steph Ango), social-media-research (© ScrapeCreators) |
 | MIT | Fifteenth survey: blender-art-direction (© blender-skills contributors), threejs-vfx-kit (© Majid Manzarpour) |
 | MIT | Twenty-sixth survey: teardown (© elvarofficial, © whaleyxbt; its samples CC0), factory (© Air Supply Technologies Inc.; three.js r185 MIT), SeeCode (© Aryanutkarsh; gifenc, mp4-muxer and webm-muxer MIT) |
+| MIT | Twenty-seventh survey: bob (© Andrew; tools/bob) |
 | MIT + use permission | Herk Edit Kit: MIT (© Nate Herk) for the original kit, the Herk Edit Kit Use Permission for its pipeline resources |
 | Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`) |
 | Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |

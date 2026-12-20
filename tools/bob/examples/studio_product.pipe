@@ -1,0 +1,23 @@
+# Studio product shot: a machined aluminium control knob with a chrome cap
+# and a rubber grip ring, on a seamless cyclorama backdrop with a
+# three-light softbox rig (key, fill, rim).
+smooth(35)
+
+# Seamless backdrop: a floor that curves up into a back wall.
+_prof = [(-6, -0.05), (2.0, -0.05)] + [(2.0 + 2.5 * sin(radians(a)), 2.45 - 2.5 * cos(radians(a))) for a in range(5, 90, 5)] + [(4.5, 2.45), (4.5, 6), (4.55, 6), (4.55, 2.45)] + [(2.0 + 2.55 * sin(radians(a)), 2.45 - 2.55 * cos(radians(a))) for a in range(85, 0, -5)] + [(2.0, -0.1), (-6, -0.1)]
+backdrop = extrude2d(_prof, -20, 20) | rot(90, 0, 90) | move(0, 0, 0.05) | mat(color=(0.82, 0.83, 0.85), roughness=0.7)
+
+# The product.
+_body = cyl(0.9, 0.7, segs=96, z0=0) | cut(radial(box(0.3, 0.14, 0.5, at=(0.92, 0, 0), z0=0.3), 18))
+knob = _body | bevel(top_rim, 0.04, segs=2) | mat("aluminum", color=(0.86, 0.87, 0.9), roughness=0.28)
+grip = torus(0.86, 0.07) | move(0, 0, 0.16) | mat("rubber")
+cap = cyl(0.62, 0.12, segs=96, z0=0.7) | bevel(top_rim, 0.05, segs=3) | mat("chrome")
+dot = sphere(0.06, at=(0.42, 0, 0.83)) | mat(color=(1.0, 0.35, 0.05), emissive=(1.0, 0.35, 0.05), emission=6)
+shaft = cyl(0.12, 0.25, segs=32, z0=-0.25) | mat("steel")
+
+light("area", at=(-2.4, -2.6, 3.2), look=(0, 0, 0.4), size=2.2, power=110, color=(1.0, 0.97, 0.92))
+light("area", at=(3.0, -2.0, 1.2), look=(0, 0, 0.4), size=2.5, power=30, color=(0.85, 0.9, 1.0))
+light("area", at=(0.5, 3.2, 2.6), look=(0, 0, 0.5), size=1.2, power=70)
+world(color=(0.05, 0.05, 0.06))
+camera((2.6, -3.6, 2.3), (0, 0, 0.35), fov=30)
+render(size=(640, 480), spp=128, bounces=8, ground=false)

@@ -1,0 +1,26 @@
+# V8 engine block: two banks of four bores at 90 degrees, a crank tunnel, cylinder heads,
+# valve covers, an intake manifold with eight swept runners, a crank pulley and an oil pan.
+smooth(30)
+_pitch = 0.11
+_bank = 45
+
+block = box(0.5, 0.3, 0.2, at=(0, 0, 0.1))
+  | add(box(0.5, 0.15, 0.24, at=(0, 0.1, 0.27), rot=(-_bank, 0, 0)))
+  | add(box(0.5, 0.15, 0.24, at=(0, -0.1, 0.27), rot=(_bank, 0, 0)))
+  | cut(cyl(0.045, 0.2, segs=48, at=[(-0.165 + _pitch * i, 0.155, 0.355) for i in range(4)], rot=(-_bank, 0, 0)))
+  | cut(cyl(0.045, 0.2, segs=48, at=[(-0.145 + _pitch * i, -0.155, 0.355) for i in range(4)], rot=(_bank, 0, 0)))
+  | cut(cyl(0.05, 0.6, axis=x, segs=48, at=(0, 0, 0.07)))
+  | mat("aluminum", roughness=0.45)
+heads = box(0.52, 0.17, 0.05, at=(0, 0.2, 0.37), rot=(-_bank, 0, 0)) | mirror(y) | mat("aluminum", roughness=0.35)
+def cover(s) = loft([[(x, 0.07 * cos(radians(a)), 0.035 * sin(radians(a)) - 0.003) for a in range(0, 181, 15)] for x in [-0.25, -0.23, 0.23, 0.25]]) | rot(-s * _bank, 0, 0) | move(0, s * 0.216, 0.386)
+covers = [cover(1), cover(-1)] | mat("paint", color=(0.7, 0.05, 0.03), roughness=0.3, clearcoat=1)
+_plenum = loft([[(x, 0.05 * cos(radians(a)), 0.56 + 0.04 * sin(radians(a))) for a in range(0, 360, 15)] for x in [-0.2, -0.19, 0.19, 0.2]])
+_runners = [tube(spline([(-0.165 + _pitch * i + 0.02 * (s < 0), s * 0.03, 0.56), (-0.165 + _pitch * i + 0.02 * (s < 0), s * 0.1, 0.55), (-0.165 + _pitch * i + 0.02 * (s < 0), s * 0.15, 0.47)], 6), 0.018, segs=16) for i in range(4) for s in [-1, 1]]
+intake = _plenum | add(_runners) | add(cyl(0.04, 0.08, axis=x, segs=32, at=(0.24, 0, 0.56))) | mat("aluminum", roughness=0.2)
+pulley = cyl(0.08, 0.03, axis=x, segs=64, at=(0.27, 0, 0.05)) | cut(torus(0.08, 0.006, axis=x, segs=64, rings=8, at=(0.27, 0, 0.05))) | mat("steel")
+pan = loft([[(x * 0.24, 0.13 * cos(radians(a)) * (1 - 0.15 * abs(x)), -0.06 * abs(sin(radians(a))) ** 0.5 if a > 180 else 0.0) for a in range(0, 360, 15)] for x in [-1, -0.9, 0.9, 1]]) | mat("steel", roughness=0.5)
+
+light("area", at=(-1.5,-2,2.5), look=(0, 0, 0.25), size=2, power=135.8, color=(1.0, 0.97, 0.92))
+light("area", at=(3, 1, 2), look=(0, 0, 0.25), size=2, power=52.2, color=(0.85, 0.9, 1.0))
+camera((1.1, -0.9, 0.85), (0, 0, 0.25), fov=35)
+render(size=(640, 480), spp=64)

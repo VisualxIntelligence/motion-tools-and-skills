@@ -1,0 +1,16 @@
+# Teapot: a smooth turned body, a spout that flares into it, a looped handle and a knobbed lid.
+smooth(40)
+_prof = spline([(0.001,0),(0.5,0.01),(0.78,0.2),(0.86,0.45),(0.78,0.7),(0.55,0.86),(0.36,0.9)], 6)
+_body = revolve([(0,0)] + _prof + [(0,0.9)], segs=96)
+  | mat("ceramic", color=(0.8,0.85,0.9))
+# the spout starts wide inside the body and narrows to its lip
+_spout = tube(spline([(0.45,0,0.3),(0.85,0,0.35),(1.1,0,0.62),(1.32,0,0.92)], 8), [0.16, 0.1, 0.075, 0.07], segs=32)
+  | cut(cyl(0.06, 0.6, at=(1.32,0,0.92), rot=(0,35,0)))
+_handle = tube(spline([(-0.65,0,0.72),(-1.0,0,0.78),(-1.12,0,0.5),(-0.95,0,0.28),(-0.7,0,0.2)], 8), 0.05, segs=20)
+_lid = revolve(spline([(0.001,0.85),(0.38,0.86),(0.36,0.9),(0.2,0.97),(0.06,1.0),(0.05,1.05),(0.1,1.1),(0.07,1.16)], 4) + [(0,1.17)], segs=96)
+teapot = _body | add(_spout) | add(_handle) | add(_lid) | mat("ceramic", color=(0.8,0.85,0.9))
+
+light("area", at=(-2.5,-3,4), look=(0, 0, 0.5), size=2, power=330, color=(1.0, 0.97, 0.92))
+light("area", at=(3, 1, 2), look=(0, 0, 0.5), size=2, power=49, color=(0.85, 0.9, 1.0))
+camera((2.6, -3.2, 1.9), (0.1, 0, 0.5), fov=34)
+render(size=(640, 480), spp=64)

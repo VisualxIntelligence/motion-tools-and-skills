@@ -1,0 +1,10 @@
+# White furnace test: a white diffuse sphere inside a uniform white
+# world must vanish (render at a flat 0.5 grey, sRGB 188) if the
+# renderer conserves energy. tonemap="none" so the value is linear-exact.
+# Change the material to check other lobes, e.g. glass (transmission=1)
+# or rough metal (metallic=1, roughness=0.5; slightly darker, since
+# single-scattering GGX loses energy at high roughness).
+s = sphere(1, segs=64, rings=32) | smooth() | mat(color=(1, 1, 1), roughness=1)
+world(color=(0.5, 0.5, 0.5))
+camera((0, -5, 0), (0, 0, 0), fov=40)
+render(size=(160, 120), spp=256, bounces=64, ground=false, denoise=false, tonemap="none")
