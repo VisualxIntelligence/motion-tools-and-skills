@@ -1,0 +1,22 @@
+# Procedural shader showcase: every built-in pattern on its own sphere,
+# 3 x 3 grid, labelled left to right, back to front:
+#   back:   checker   noise    marble
+#   middle: wood      gradient brick
+#   front:  voronoi   wave     stripes
+smooth(40)
+_s = sphere(0.42, segs=64, rings=32)
+checker  = _s | move(-1.1,  1.1, 0.42) | mat(color=(0.9, 0.9, 0.88), color2=(0.1, 0.12, 0.3), shader="checker", scale=5, roughness=0.4)
+noise    = _s | move( 0.0,  1.1, 0.42) | mat(color=(0.85, 0.55, 0.2), color2=(0.25, 0.1, 0.05), shader="noise", scale=6, bump=0.5, roughness=0.6)
+marble   = _s | move( 1.1,  1.1, 0.42) | mat("marble", scale=2.5)
+wood     = _s | move(-1.1,  0.0, 0.42) | mat("walnut")
+gradient = _s | move( 0.0,  0.0, 0.42) | mat(color=(0.1, 0.3, 0.9), color2=(1.0, 0.45, 0.1), shader="gradient", scale=2.2, roughness=0.3)
+brick    = _s | move( 1.1,  0.0, 0.42) | mat(color=(0.85, 0.82, 0.78), color2=(0.6, 0.2, 0.12), shader="brick", scale=9, bump=0.6, roughness=0.8)
+voronoi  = _s | move(-1.1, -1.1, 0.42) | mat(color=(0.05, 0.3, 0.25), color2=(0.6, 0.95, 0.8), shader="voronoi", scale=7, bump=0.4, roughness=0.35)
+wave     = _s | move( 0.0, -1.1, 0.42) | mat(color=(0.95, 0.85, 0.3), color2=(0.6, 0.1, 0.35), shader="wave", scale=9, roughness=0.4)
+stripes  = _s | move( 1.1, -1.1, 0.42) | mat(color=(0.95, 0.95, 0.95), color2=(0.8, 0.05, 0.05), shader="stripes", scale=10, roughness=0.3, clearcoat=0.5)
+ground("concrete", scale=3)
+world(top=(0.5, 0.6, 0.8), horizon=(0.85, 0.85, 0.85), bottom=(0.3, 0.3, 0.3), strength=0.5)
+light("area", at=(-3.0, -3.5, 4.5), look=(0, 0, 0), size=2.5, power=260, color=(1.0, 0.96, 0.9))
+light("area", at=(4.0, 1.0, 2.5), look=(0, 0, 0.4), size=2.0, power=70, color=(0.8, 0.88, 1.0))
+camera((0, -4.6, 3.6), (0, -0.05, 0.25), fov=40)
+render(size=(640, 480), spp=128, bounces=6)

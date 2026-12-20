@@ -30,6 +30,7 @@ node render.mjs timeline && node render.mjs stills && node render.mjs film
 ## Elsewhere in the repo
 
 - [`../skills/blender-agent-skills/`](../skills/blender-agent-skills/NOTES.md): `blender-environment-kits`, `blender-time-of-day`, `blender-weather-fx`, `blender-lighting-lookdev` and the `unreal` export presets, for photoreal building shots.
+- [`../tools/bob/`](../tools/bob/NOTES.md): printable parts (brackets, gears, threaded parts, enclosures) checked watertight and exported as STL, and quick product shots of them.
 - [`../skills/teardown/`](../skills/teardown/NOTES.md): a real machine (a lift drive, a louvre linkage, a crane) as a 3D simulator you can take apart, with a film and score.
 - [`../tools/blender-mcp/`](../tools/blender-mcp/NOTES.md): Claude in a live Blender, the open-source route to "building by prompt".
 - [`../tools/mesh-pipeline/`](../tools/mesh-pipeline/NOTES.md): code-CAD props, mesh cleanup and LODs for heavy models.

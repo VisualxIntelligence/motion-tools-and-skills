@@ -1,0 +1,14 @@
+# Rounded-edge shading: real machined and moulded parts never have perfectly sharp edges, so
+# their edges catch a thin highlight. round= bends the shading normal within that many metres
+# of every hard edge, with no extra geometry. Left: sharp; right: round=3 mm.
+smooth(35)
+sharp = box(0.08, 0.08, 0.05, z0=0) | move(-0.06, 0, 0) | mat("aluminum", roughness=0.25)
+soft = box(0.08, 0.08, 0.05, z0=0) | move(0.06, 0, 0) | mat("aluminum", roughness=0.25, round=0.003)
+knob = cyl(0.025, 0.03, segs=96, z0=0.05) | move(0.06, 0, 0) | mat(color=(0.05, 0.05, 0.05), roughness=0.4, round=0.0015)
+knob2 = cyl(0.025, 0.03, segs=96, z0=0.05) | move(-0.06, 0, 0) | mat(color=(0.05, 0.05, 0.05), roughness=0.4)
+light("area", at=(-0.3, -0.3, 0.4), look=(0, 0, 0.03), size=0.25, power=12)
+light("area", at=(0.35, 0.2, 0.25), look=(0, 0, 0.03), size=0.3, power=6, color=(0.85, 0.9, 1))
+ground(color=(0.5, 0.5, 0.52), roughness=0.6)
+world(color=(0.08, 0.08, 0.09))
+camera((0.12, -0.25, 0.17), (0, 0, 0.035), fov=35)
+render(size=(640, 360), spp=64, tonemap="agx")

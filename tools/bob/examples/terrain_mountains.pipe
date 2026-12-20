@@ -1,0 +1,7 @@
+# Mountain range from terrain(): ridged multifractal relief that fades to a flat valley floor
+# at the edges, with a lake basin carved by flat=(x, y, r).
+range = terrain(40, 30, 8, res=220, seed=3, ridged=true, falloff=0.15, flat=(-6, -6, 3)) | mat(color=(0.36, 0.33, 0.3), roughness=0.9)
+lake = box(9, 9, 0.02, at=(-6, -6, -0.05)) | mat("water", color=(0.6, 0.75, 0.8))
+world(sun=(-0.5, 0.4, 0.35), sun_strength=4, strength=0.8)
+camera((2, -30, 15), (-2, 0, 1), fov=45)
+render(size=(640, 400), spp=32)

@@ -1,0 +1,9 @@
+# Night skyline with the windows shader: every window is lit, dim or dark at random with a warm
+# or cool tint, inside mullion frames; dark glass reflects. Only lit windows emit (lit=0.5).
+smooth(0)
+_h = [42, 66, 30, 90, 54, 36, 75, 48, 60, 28]
+towers = [box(14, 14, _h[i], at=((i % 5) * 22 - 44, (i // 5) * 24, _h[i] / 2)) for i in range(10)] | mat("windows", lit=0.5)
+world(color=(0.01, 0.015, 0.03), strength=1)
+ground(color=(0.05, 0.05, 0.05), roughness=0.4)
+camera((-70, -90, 25), (0, 10, 30), fov=45)
+render(size=(640, 400), spp=64)

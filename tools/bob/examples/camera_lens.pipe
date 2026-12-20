@@ -1,0 +1,10 @@
+# Camera realism: render(lens=) adds what a real lens and sensor do to a picture: cos^4
+# vignetting toward the corners, lateral chromatic aberration (colour fringes at high-contrast
+# edges away from the centre) and fine film grain. Shown with depth of field (aperture=).
+smooth(35)
+_k = sphere(0.12, segs=48, rings=24)
+row = [_k | move(i * 0.4 - 1.6, i * 0.55 - 1.2, 0.12) | mat("chrome") for i in range(9)]
+ground(color=(0.55, 0.52, 0.48), roughness=0.5, shader="checker", color2=(0.15, 0.15, 0.16), scale=4)
+world(physical=1, sun=(-0.4, 0.6, 0.5))
+camera((-1.9, -2.6, 0.5), (0, 0, 0.1), fov=50, aperture=0.04)
+render(size=(640, 360), spp=64, tonemap="agx", lens=0.7)

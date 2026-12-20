@@ -1,0 +1,16 @@
+# Animation: a pendulum swings while the camera circles the stand once.
+# Render a clip with `bob render --out clip.gif SCRIPT` (or .y4m, or .png for numbered frames).
+# The script runs once a frame with t (seconds), frame, frames and fps set.
+smooth(30)
+render(frames=48, fps=24)
+
+swing = 35 * cos(radians(180 * t))       # degrees; there and back every 2 seconds (sin, cos take radians)
+stand = box(0.12, 0.12, 2.2, at=(-0.9, 0, 0), z0=0) + box(0.12, 0.12, 2.2, at=(0.9, 0, 0), z0=0) + box(1.92, 0.12, 0.12, at=(0, 0, 2.2)) | mat("steel")
+pendulum = sphere(0.22, segs=48, rings=24, at=(0, 0, 0.6)) + cyl(0.015, 1.6, segs=12, at=(0, 0, 0.6), z0=0) | rot(swing, 0, 0, origin=(0, 0, 2.2)) | mat("gold", roughness=0.25)
+base = box(2.4, 0.9, 0.08, z0=-0.08) | mat("plastic", color=(0.12, 0.13, 0.15))
+
+a = 360 * frame / frames                  # the camera makes one turn over the clip
+camera((5 * sin(radians(a)), -5 * cos(radians(a)), lerp(1.6, 2.4, ease(t / 2))), (0, 0, 1.0), fov=38)
+light("area", at=(-2.5, -3.0, 4.0), look=(0, 0, 1), size=2.0, power=220)
+light("point", at=(2.5, 2.0, 2.5), power=lerp(20, 80, ease(frame / frames)), color=(0.8, 0.88, 1.0))
+render(size=(480, 360), spp=24)
