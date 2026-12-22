@@ -2,7 +2,7 @@
 
 The repo collects many skills that do similar jobs on purpose: each was kept for a strength the others lack. **Installing them all at once is the mistake.** Claude Code picks a skill by its description, and about a dozen descriptions here say "launch film", "promo" or "explainer". With several of them in `~/.claude/skills/`, which one runs is unpredictable. This page names one default per job, says when to use the others instead, and suggests a starter set to keep installed.
 
-Checked 1 December 2026, updated 7 December: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
+Checked 1 December 2026, updated 22 December: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
 
 ## One default per job
 
@@ -34,6 +34,7 @@ Checked 1 December 2026, updated 7 December: no two skills share a name, here or
 | **One small effect inside a HyperFrames film** (hand-drawn arrow, line drawing, shape morph, burst, falling letters, generative pattern) | the matching library in [`docs/guides/hyperframes-libraries`](guides/hyperframes-libraries/NOTES.md), driven from `render(t)` | GSAP plugins (SplitText, DrawSVG, MorphSVG) when GSAP is already the timeline | HTML |
 | **Work out how a reference video was made** (shot list, timing, which parts are filmed, AI, 3D or code) | [`tools/rea-video`](../tools/rea-video/NOTES.md) | — | Python CLI |
 | **What is being posted about a topic right now** (picking the story and clips for a news explainer) | [`treg-skills/doomscroll`](../skills/treg-skills/NOTES.md) | outlier posts, transcripts and comments with a ScrapeCreators key → [`social-media-research`](../skills/social-media-research/NOTES.md); how a brand's content is made, channel by channel → [`treg-skills/rea-growth`](../skills/treg-skills/NOTES.md) | treg (paid per call) |
+| **Cuts between scenes that keep the momentum** (a film that feels like separate slides) | [`hyperframes-seams`](../skills/hyperframes-seams/NOTES.md), all five folders, installed in the project only | one unbroken morph with no cuts → [`product-launch-motion`](../skills/product-launch-motion/NOTES.md); a 3D short → [`procedural-film`](../skills/procedural-film/NOTES.md)'s shot transitions | HyperFrames / GSAP |
 | **Colour** | [`color-grade`](../skills/color-grade/NOTES.md) | — | `.cube` LUTs |
 
 **Broad "make any video" skills.** [`motion-designer`](../skills/motion-designer/NOTES.md), [`motionmaxxing`](../skills/motionmaxxing/NOTES.md) and [`opus-visual-motion-engine`](../skills/opus-visual-motion-engine/NOTES.md) each claim launch films, promos, explainers and kinetic type at once. The account already has a generalist, `motion-director`, so don't install these beside it. Read their rules instead: motionmaxxing's measured eases and G0–G5 gates, motion-designer's determinism gate and Arabic voice-over, and opus-visual-motion-engine's `qa.mjs`. The same goes for [OpenMontage](../tools/openmontage/NOTES.md), a whole production system that brings about 141 skill folders of its own: open it as its own project, not inside one that has these skills installed.

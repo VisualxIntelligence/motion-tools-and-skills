@@ -85,4 +85,14 @@ for (let f = lastFrame + 1; f <= frame; f++) step(1 / FPS)   // exactly one worl
 - **No R3F in the film?** Use `@dimforge/rapier3d-compat` directly with plain three.js: set `world.timestep = 1 / FPS` once and call `world.step()` once per frame.
 - The last release is from November 2025; it is stable rather than actively developed.
 
+## Rapier 0.36: ropes, cloth and tearing (22 December 2026)
+
+**Source:** [dimforge/rapier](https://github.com/dimforge/rapier) @ `475caa3` (v0.36.1, 4 Oct 2026). Apache-2.0.
+
+Version 0.36.0 added **soft bodies** to the Rust engine: ropes, cloth and volumes that collide with rigid bodies, and that can stretch, tear and be cut. For film that means flags, banners, cables, torn paper and fabric reveals. Before planning a shot on it, check that the JavaScript package you install (`@dimforge/rapier3d-compat`) exposes soft bodies; that was not checked. The rule above still applies: one `world.step()` per frame, from frame 0.
+
+## Current three.js docs for the agent
+
+three.js moves quickly (0.188 in December 2026) and models write out-of-date code for it. The project now publishes docs for agents: point Claude at `https://threejs.org/docs/llms.txt`, or at `https://threejs.org/docs/llms-full.txt` for the inline docs including TSL, the shader language for WebGPU.
+
 **Not tested here.** Facts are from the source at the commits named.

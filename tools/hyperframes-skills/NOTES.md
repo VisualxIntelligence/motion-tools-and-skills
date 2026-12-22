@@ -1,6 +1,6 @@
 # HyperFrames official skills — notes
 
-**Source:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `3152860` (26 Nov 2026), CLI and packages 0.9.99. Apache-2.0. Read 26 November 2026. **Nothing is copied**: the skills move with each CLI release and must match the CLI that runs them, so install them rather than vendor them.
+**Source:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `83e7082` (22 Dec 2026), CLI and packages 0.10.63. Apache-2.0. First read 26 November 2026 at 0.9.99, updated 22 December 2026. **Nothing is copied**: the skills move with each CLI release and must match the CLI that runs them, so install them rather than vendor them.
 
 Several skills here build on HyperFrames (`hyperframes-motion-reel`, `cinetic`, `animated-diagrams`, `saas-motion-video`, `starters/hyperframes-motion-library/`, `starters/herk-edit-kit/`), but until now nothing said which official skill to reach for. This table does.
 
@@ -18,6 +18,13 @@ Several skills here build on HyperFrames (`hyperframes-motion-reel`, `cinetic`, 
 | `figma` | Using a Figma design, frame, logo or brand in a video (assets, tokens, components, storyboard frames read as states) | Pairs with the connected Figma MCP. Install on demand |
 | `slideshow` | A deck to present live (`hyperframes present`) rather than a rendered video | Install on demand |
 
+## New since our first read (22 December 2026)
+
+- **The nine skills are the same.** A tenth, `agent-wrapped` (a "year in review" film made from your own agent history), sits under `skills/community/` and installs by name. It reads local chat history, so decide what it may see first.
+- **The registry** holds 213 blocks and 239 components. Seven newer 3D and title blocks carry their own `SKILL.md`: `glass-shard-title`, `wireframe-portal-title`, `canopy-part-title`, `code-slice-hero`, `cuboid-carousel`, `orbit-card`, `frost-sequence-camera-orbit`.
+- **Five in-house skills on cuts between scenes** are not in the normal install. We keep a copy in [`skills/hyperframes-seams/`](../../skills/hyperframes-seams/NOTES.md).
+- **A separate community repo**, [hyperframes-community-skills](https://github.com/heygen-com/hyperframes-community-skills) @ `ba7a0bb`: eight skills, reviewed less strictly. Worth a later look: `camera-3d-captions` (captions in depth around a speaker) and `vox-explainer` (compare with [`vox-director`](../../skills/vox-director/NOTES.md)).
+
 ## Install
 
 ```bash
@@ -30,6 +37,7 @@ npx hyperframes skills update                # or: install the core set matching
 ## Cautions
 
 - **Usage notes.** Some skills (`reverse-any-video` among them) send HeyGen a usage event at the start, tied to your account if signed in, after telling you once. Say no to skip it.
+- **Never run `npx skills add … --all` inside a HyperFrames checkout.** Upstream warns that it deletes uncommitted work under `skills/`.
 - **Credits.** `media-use` is written to plan for the best result rather than the cheapest. If cost matters, say so up front or give a credit limit.
 - **Cloud render.** `reverse-any-video` ends with `npx hyperframes cloud render`. For client footage, render locally with `npx hyperframes render` instead.
 - **Arabic.** The skills say nothing specific about right-to-left text. Follow the RTL rules in [`docs/techniques.md`](../../docs/techniques.md#arabic-and-right-to-left-text) and test shaping in a still before rendering.
