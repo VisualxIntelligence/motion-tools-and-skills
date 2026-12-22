@@ -95,6 +95,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`claude-motion`](skills/claude-motion/NOTES.md) | Taste rules with numbers, a frame-review loop, sound from one `timeline.json` |
 | [`opus-visual-motion-engine`](skills/opus-visual-motion-engine/NOTES.md) | HTML motion pieces with automated render QA (`qa.mjs`) |
 | [`hyperframes-motion-reel`](skills/hyperframes-motion-reel/NOTES.md) | Beat-locked reels in HyperFrames, with HyperFrames' rules and pitfalls |
+| [`hyperframes-seams`](skills/hyperframes-seams/NOTES.md) | **New.** Cuts between scenes that keep direction and speed, planned in a ledger and measured by a script; HeyGen's own in-house rules |
 | [`awwwards-motion-study`](skills/awwwards-motion-study/NOTES.md) | Learn a reference's motion from frames: record a motion-through pass, tile per element, write a motion inventory, rebuild, re-record and compare |
 | [`color-grade`](skills/color-grade/NOTES.md) | Measured `.cube` LUTs for Resolve or Premiere: fix a cast or exposure, fit a whole clip, match one shot to another (Rec.709 only) |
 | [`ffmpeg-skill`](skills/ffmpeg-skill/NOTES.md) | Finishing and delivery: 41 checked FFmpeg scripts (cut by words, reframe to 9:16 or 1:1, captions, loudness, LinkedIn/Reels/Shorts/X templates, platform checks) that verify their own output |
@@ -164,7 +165,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 
 ### 3D, depth and camera
 
-- [`blender-mcp/`](tools/blender-mcp/NOTES.md): setup notes for the MCP server that lets Claude drive an open Blender (installed with uv, not copied), with its telemetry and safe-mode settings.
+- [`blender-mcp/`](tools/blender-mcp/NOTES.md): setup notes for the MCP server that lets Claude drive an open Blender (installed with uv, not copied), with its telemetry and safe-mode settings. Updated for 2.7.0: now GPL-3.0, with paid video, image, rigging and cloud-render tools.
 - [`mesh-pipeline/`](tools/mesh-pipeline/NOTES.md): our own tested scripts for generated and scanned meshes outside Blender.
 - [`bob/`](tools/bob/NOTES.md): **new.** a headless modeller and path tracer for agents: a short script → checked parts → product shots, turntable GIFs and GLB/STL, with an MCP server and a Blender importer.
   - Tripo text/image → GLB, and a build123d code-CAD prop.
@@ -304,6 +305,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 25 | 16 Dec | treg, the pay-per-call gateway: four skills (AI UGC ads and AIGC shorts, UGC hooks, doomscroll for news, growth and content teardowns) and notes mapping its video, image, voice and music models with prices; its gateway and research skills went to the sibling agentic repo |
 | 26 | 18 Dec | Teardown (real machines as 3D simulators you take apart, with a film and score), SeeCode (animated diagrams in 45 types with MP4 export) and, in `engineering/`, Factory (a factory line as a tilt-shift miniature on a real event simulation); tinycharts reviewed (non-commercial), Anatomy rechecked (unchanged); a skill factory went to the sibling agentic repo |
 | 27 | 20 Dec | Bob (a headless 3D modeller and path tracer for agents, with its skill, MCP server, Blender importer and examples); Freefall (a voice and screen agent) went to the sibling agentic repo as notes |
+| 28 | 22 Dec | HeyGen's five in-house HyperFrames skills for cuts between scenes, with a script that measures them; Blender MCP notes updated (now GPL-3.0, new paid tools); Rapier soft bodies and three.js's docs for agents; MMAudio, LYGIA and Theatre.js reviewed and not added; Playwright's CLI went to the sibling agentic repo |
 
 ## Licences
 
@@ -335,7 +337,7 @@ English translations of copied material stay under that material's upstream lice
 | MIT | Twenty-sixth survey: teardown (© elvarofficial, © whaleyxbt; its samples CC0), factory (© Air Supply Technologies Inc.; three.js r185 MIT), SeeCode (© Aryanutkarsh; gifenc, mp4-muxer and webm-muxer MIT) |
 | MIT | Twenty-seventh survey: bob (© Andrew; tools/bob) |
 | MIT + use permission | Herk Edit Kit: MIT (© Nate Herk) for the original kit, the Herk Edit Kit Use Permission for its pipeline resources |
-| Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`) |
+| Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`), hyperframes-seams (© 2026 HeyGen, Inc.) |
 | Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |
 | Public domain (Unlicense) | The auto-editor skills |
 | CC0 | The motion-token files |
