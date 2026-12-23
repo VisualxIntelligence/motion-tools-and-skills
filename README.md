@@ -61,7 +61,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`social-media-research`](skills/social-media-research/NOTES.md) | Research before production: outlier posts, trends, transcripts, comments and competitor teardowns across TikTok, Instagram, YouTube, LinkedIn and X (ScrapeCreators API key) |
 | [`treg-skills`](skills/treg-skills/NOTES.md) | **new.** AI talking-head ads and AIGC shorts in six approval-gated stages, fast UGC hook clips, a last-few-hours scroll of what's posted on a topic (for news explainers), and a brand's content teardown, all through the treg pay-per-call gateway |
 | [`cinematic-video`](skills/cinematic-video/NOTES.md) | Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
-| [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
+| [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | **Updated to 1.3.** motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks); now with exploded views, miniature worlds, watercolour, cut paper and material looks, talking block characters, and a check that chart shapes match their numbers |
 | [`vox-director`](skills/vox-director/NOTES.md) | Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
 
 ### Music videos and painted or styled films
@@ -96,6 +96,7 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`opus-visual-motion-engine`](skills/opus-visual-motion-engine/NOTES.md) | HTML motion pieces with automated render QA (`qa.mjs`) |
 | [`hyperframes-motion-reel`](skills/hyperframes-motion-reel/NOTES.md) | Beat-locked reels in HyperFrames, with HyperFrames' rules and pitfalls |
 | [`hyperframes-seams`](skills/hyperframes-seams/NOTES.md) | **New.** Cuts between scenes that keep direction and speed, planned in a ledger and measured by a script; HeyGen's own in-house rules |
+| [`nano-code2video`](skills/nano-code2video/NOTES.md) | **New.** NVIDIA's rules for making a code film with less code and fewer agent turns, for three.js, Blender, GLSL, Python and C++; by its authors' figures about 40% cheaper with Claude |
 | [`awwwards-motion-study`](skills/awwwards-motion-study/NOTES.md) | Learn a reference's motion from frames: record a motion-through pass, tile per element, write a motion inventory, rebuild, re-record and compare |
 | [`color-grade`](skills/color-grade/NOTES.md) | Measured `.cube` LUTs for Resolve or Premiere: fix a cast or exposure, fit a whole clip, match one shot to another (Rec.709 only) |
 | [`ffmpeg-skill`](skills/ffmpeg-skill/NOTES.md) | Finishing and delivery: 41 checked FFmpeg scripts (cut by words, reframe to 9:16 or 1:1, captions, loudness, LinkedIn/Reels/Shorts/X templates, platform checks) that verify their own output |
@@ -142,6 +143,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 ### Sound, voice and captions
 
 - [`song-analysis/`](tools/song-analysis/NOTES.md): song → beat grid, downbeats, sections, per-instrument onsets from separated stems, loudness envelopes, and word-level lyric timing.
+- [`cue-clock/`](tools/cue-clock/NOTES.md): **new.** Swap a film's music without re-timing it: moves are written as section and beat, and each take has one cue file. Tested.
 - [`sound-sheet/`](tools/sound-sheet/NOTES.md): a motion cue sheet → a deterministic SFX stem, every sound derived from the motion; plus a sound-family generator.
 - [`whisperx/`](tools/whisperx/NOTES.md): word-level timestamps for captions and cutting to the voice-over, with Arabic alignment.
 - [`vocal-scene-cuts/`](tools/vocal-scene-cuts/NOTES.md): Cut a song into 5–10 s scenes for AI video clips, with every cut in a breath, a gap in the singing, on a bar or at a chord change; vocal or instrumental per scene. Tested.
@@ -171,6 +173,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - Tripo text/image → GLB, and a build123d code-CAD prop.
   - PyMeshLab cleanup, xatlas UVs and meshoptimizer LOD chains.
 - [`mixamo-retarget/`](tools/mixamo-retarget/NOTES.md): human joints → animated Mixamo character GLB, in numpy, without Blender.
+- [`gnm/`](tools/gnm/NOTES.md): **new.** Google's 3D heads and bodies made from sliders, and face motion from an ordinary video; for commercial use. Notes only.
 - [`tidewater-asset-pipeline/`](tools/tidewater-asset-pipeline/NOTES.md): CC0 sound sourcing and −23 LUFS normalisation; Blender batch retargeting to GLB and decimation.
 - [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot, and a [generative-layers](tools/photo-parallax/generative-layers/NOTES.md) route for illustrations (an image model redraws the picture as layers; cards with micro-motion and particles; never for news photos).
   - Depth from Depth Anything, Depth Pro 2 or an import; panoptic layers; background fill (OpenCV or SDXL).
@@ -195,6 +198,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
 - [`openmontage/`](tools/openmontage/NOTES.md): An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
 - [`waoowaoo/`](tools/waoowaoo/NOTES.md): a self-hosted AI film workspace (brief, references, generated images and video on one canvas, models through OpenRouter); preview, Elastic License 2.0.
+- [`opentv/`](tools/opentv/NOTES.md): **new.** An open-source canvas for AI-generated films that Claude can drive, on your own model keys; turn its tracking off first. Notes only.
 - [`treg/`](tools/treg/NOTES.md): one pay-per-call wallet for Seedance 2.5, Veo 3.1, Kling v3, Wan 3.0, Runway Aleph, Sora 2 Pro, FLUX Video Upscale, Lyria music, Fish Audio voices and Gemini video understanding (automatic film QA), with listed prices and `treg host` for reference files.
 
 Beat detection, cut detection, green-screen keying, SFX mixing and a synth score also live inside the skills (listed in [`tools/README.md`](tools/README.md)).
@@ -306,6 +310,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 26 | 18 Dec | Teardown (real machines as 3D simulators you take apart, with a film and score), SeeCode (animated diagrams in 45 types with MP4 export) and, in `engineering/`, Factory (a factory line as a tilt-shift miniature on a real event simulation); tinycharts reviewed (non-commercial), Anatomy rechecked (unchanged); a skill factory went to the sibling agentic repo |
 | 27 | 20 Dec | Bob (a headless 3D modeller and path tracer for agents, with its skill, MCP server, Blender importer and examples); Freefall (a voice and screen agent) went to the sibling agentic repo as notes |
 | 28 | 22 Dec | HeyGen's five in-house HyperFrames skills for cuts between scenes, with a script that measures them; Blender MCP notes updated (now GPL-3.0, new paid tools); Rapier soft bodies and three.js's docs for agents; MMAudio, LYGIA and Theatre.js reviewed and not added; Playwright's CLI went to the sibling agentic repo |
+| 29 | 23 Dec | NVIDIA's nano-code2video skill (cheaper code films); motion-kit updated to 1.3 with seven new studies, tested; a cue clock for swapping music, with our converter; a fast stills script and a phone-readability rule for video-shotcraft; notes for OpenTV and Google's GNM. The list's eight older repos had all been surveyed on 1 December and were rechecked; nano-coding and nanolize went to the sibling agentic repo |
 
 ## Licences
 
@@ -318,6 +323,7 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
   - `skills/video-shotcraft/assets/scripts/build-card-index.py`
   - `skills/product-launch-motion/scripts/motion-kit.mjs`, `motion-kit.test.mjs` and `subframe-blur.sh` (adapted from MIT code)
   - `design/flexoki/flexoki.json` and `check_flexoki.py`
+  - `tools/cue-clock/cues-from-audio-json.mjs` and its test
   - the `lang` option in `skills/motion-designer/scripts/tts_chatterbox.py`
 
 English translations of copied material stay under that material's upstream licence.
@@ -336,8 +342,9 @@ English translations of copied material stay under that material's upstream lice
 | MIT | Fifteenth survey: blender-art-direction (© blender-skills contributors), threejs-vfx-kit (© Majid Manzarpour) |
 | MIT | Twenty-sixth survey: teardown (© elvarofficial, © whaleyxbt; its samples CC0), factory (© Air Supply Technologies Inc.; three.js r185 MIT), SeeCode (© Aryanutkarsh; gifenc, mp4-muxer and webm-muxer MIT) |
 | MIT | Twenty-seventh survey: bob (© Andrew; tools/bob) |
+| MIT | Twenty-ninth survey: cue-clock's `timing.js` (© 2026 Sarp Yıldız) |
 | MIT + use permission | Herk Edit Kit: MIT (© Nate Herk) for the original kit, the Herk Edit Kit Use Permission for its pipeline resources |
-| Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`), hyperframes-seams (© 2026 HeyGen, Inc.) |
+| Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`), hyperframes-seams (© 2026 HeyGen, Inc.), nano-code2video (© 2026 NVIDIA CORPORATION & AFFILIATES) |
 | Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |
 | Public domain (Unlicense) | The auto-editor skills |
 | CC0 | The motion-token files |
