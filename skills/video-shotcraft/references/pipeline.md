@@ -315,7 +315,9 @@ stage, not left to the end.
 3. **Still-frame acceptance (the highest-frequency action)**: for each shot,
    fix 2 acceptance frame numbers in the plan; on completion run
    `npx remotion still src/index.ts <Comp> out/qa/<name>.png
-   --frame=<N>`, and the shot counts as done only after you have visually
+   --frame=<N>` (for several frames at once, use
+   `assets/scripts/render-stills-fast.mjs`: one bundle, one browser),
+   and the shot counts as done only after you have visually
    checked the composition / glitches / text sharpness yourself. Archive
    still outputs by iteration version in `out/qa/`, so that when the user
    pastes a frame as feedback it can be matched directly.

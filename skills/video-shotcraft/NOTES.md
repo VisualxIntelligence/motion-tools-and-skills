@@ -82,6 +82,15 @@ cd template && npm install && npm run dev
 
 Upstream is at `28c4648` (29 Nov 2026), still 124 cards. Since `43bd349` it has Windows fixes for the workbench, a restored hold on the opening wordmark, a QA fix for sampling short clips, translations, and a new route for sound: new SFX come from Freesound (`references/sfx-sourcing.md`, in Chinese), and its `ATTRIBUTION.md` now admits that several older Mixkit files cannot be traced. We never copied that audio. **No resync:** our copy is an English translation, and none of the changes touch the cards or the method. A second repo shared the same day, [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft), is mostly this skill's rules condensed into English, so it was not added (see [`../../docs/reference-only.md`](../../docs/reference-only.md#24-seventeenth-survey-reviewed-not-copied)).
 
+## Rechecked 23 December 2026
+
+Upstream is at `91678a4` (23 Dec 2026). Most of the commits since are community links and a Portuguese interface. Its cards are unchanged. Two things were taken:
+
+- **`assets/scripts/render-stills-fast.mjs`** (comments translated): pulls several preview stills through one browser instead of starting Chrome for each. Upstream measured about 1.8 s for five 1080p stills, not counting the bundle. Run it from the Remotion project's root: `node render-stills-fast.mjs src/index.ts <Comp> out/qa 30:hook.png 120:cta.png`. Not run here (needs a Remotion project).
+- **Rule Q11 in `references/aesthetic-rules.md`**, rewritten upstream: text and line sizes are now measured from the frame's *short side*, so one rule covers 16:9 and 9:16, and it gives starting widths for lines that carry meaning.
+
+One tip from the same update: to render several languages, keep one project and pass the copy in with `--props=props-ar.json`, from one shared bundle.
+
 ## Changes from upstream
 
 **Translated.** `SKILL.md`, all 124 cards plus `ATTRIBUTION.md`, `references/*.md`, `demos/README.md`, `template/TEMPLATE.md` and `THEMES.md` are now English (heading and key names were normalised). Comments inside `.tsx`, `.mjs` and `.py` files are still in Chinese.
