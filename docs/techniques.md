@@ -21,6 +21,7 @@ Supporting rules:
 - **Seeded randomness.** Hash a stable key per element (`boilSeed(key)` in the painted-animation core; `mulberry32` in tidewater and the demo games). Re-seeding per element stops a moving object from re-randomising everything else.
 - **Animate on twos, keep the camera on ones.** Step characters at 12 fps when the style wants a hand-made feel (`floor(t * 12) / 12`), but move camera and light every frame (`docs/guides/lemo-opuscar/TECHNIQUE.md` §2).
 - **Flicker on frames, not on time.** Anything that should change once per frame (jitter, boil, noise) must key off a frame index that stays constant across the shutter (`frameIdx(t)` in `starters/pdoom-video-engine/src/engine/util.ts`), or motion-blurred frames double-expose it.
+- **Start every frame clean.** Reset the canvas (`ctx.reset()`) at the top of the draw function. One effect that sets a line cap, alpha or transform and never restores it changes every later frame, and only a frame drawn on a fresh page shows it (`tools/motion-proof/`).
 - **Test it.** Render the same frame after seeking forwards and backwards, and compare. athemeroy calls this a seek-order repeatability check (`docs/research/athemeroy/production-brief.md`). Our own QC harness already checks determinism.
 
 ## 2. Rendering: headless Chrome, parallel, resumable, then ffmpeg
@@ -51,6 +52,7 @@ The agent cannot watch a video, but it can read images. Every strong pipeline ma
 | Visual hit vs music cue | Hits that land off the beat (reports milliseconds) | `tools/lemo-core/tools/cuecheck.py` |
 | Final file | Loudness and blank frames | ffmpeg `ebur128` and `blackdetect` |
 | Same frame in any seek order; no clocks, randomness or CSS animation | Pages that drift or flicker between renders | `skills/motion-designer/scripts/check.mjs` |
+| Motion measured from every frame: freezes, pops, empty frames, edge distance, loop seam, frames that change when drawn first | Faults that still frames hide | `tools/motion-proof/motion_proof.py` |
 | On-screen QA: text collisions on glyph ink, clipping, contrast, minimum type size, dead air, handoffs, SVG draw-ons | Data cards and straps that fail when the numbers change | `skills/opus-visual-motion-engine/scripts/qa.mjs` (DOM text only) |
 | A tile 0.3 s after every beat in `timeline.json` | A text still animating when it should be held; beats with nothing on screen | `skills/claude-motion/scripts/sheet.mjs` |
 | Sound against picture in the final MP4 | Hits off the beat (±100 ms) and startling jumps (> +6 dB) | `tools/sync-check/sync-check.mjs`; `skills/claude-motion/scripts/wave.mjs` draws it |
@@ -58,6 +60,7 @@ The agent cannot watch a video, but it can read images. Every strong pipeline ma
 
 **Which checker for what.**
 - **Determinism and seek order:** `check.mjs`.
+- **The motion itself (a freeze, a jump, a loop that doesn't close):** `motion_proof.py`.
 - **What is on screen (text, contrast, size, timing gaps):** `qa.mjs`.
 - **Settled state at each beat, by eye:** `sheet.mjs`, or `render.mjs --sheet` for chosen times.
 - **Reading time:** `readcheck.mjs`.

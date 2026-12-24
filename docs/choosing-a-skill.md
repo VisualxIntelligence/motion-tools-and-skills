@@ -2,7 +2,7 @@
 
 The repo collects many skills that do similar jobs on purpose: each was kept for a strength the others lack. **Installing them all at once is the mistake.** Claude Code picks a skill by its description, and about a dozen descriptions here say "launch film", "promo" or "explainer". With several of them in `~/.claude/skills/`, which one runs is unpredictable. This page names one default per job, says when to use the others instead, and suggests a starter set to keep installed.
 
-Checked 1 December 2026, updated 23 December: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
+Checked 1 December 2026, updated 25 December: no two skills share a name, here or with the skills already on the account. The overlaps below are in what the skills do.
 
 ## One default per job
 
@@ -60,6 +60,7 @@ From blender-art-direction, install what has no twin: `blender-director` (with t
 These do similar work but are not triggered by a request's wording, or do different jobs:
 
 - **Frame renderers:** [`tools/headless-render`](../tools/headless-render/NOTES.md), `tools/lemo-core`, claude-motion's `capture.mjs`, every-frame-is-code's `render.mjs` and [`starters/ambient-loops`](../starters/ambient-loops/NOTES.md)' loop renderer. Use the one that came with the film's skill.
+- **Motion checks:** [`tools/motion-proof`](../tools/motion-proof/NOTES.md) for the movement (any page with `renderAt(t)`), opus-visual-motion-engine's `qa.mjs` for on-screen text, motion-designer's `check.mjs` for seek order, saas-motion-video's `loop_check.py` for the seam of a finished MP4.
 - **Reference-film analysis:** [`tools/film-analysis`](../tools/film-analysis/NOTES.md), every-frame-is-code's `analyze.mjs`, marketing-videos' `motion-from-reference` and [`awwwards-motion-study`](../skills/awwwards-motion-study/NOTES.md) (for websites).
 - **Captions and transcripts:** [`tools/whisperx`](../tools/whisperx/NOTES.md) for word timing (Arabic included), then ffmpeg-skill or the film's own caption layer to draw them.
 - **Motion rules:** [`motion-design-principles`](../skills/motion-design-principles/NOTES.md) and the guides in [`docs/guides/`](README.md) are reference reading, not competing producers.

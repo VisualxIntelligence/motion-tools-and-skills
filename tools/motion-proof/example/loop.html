@@ -1,0 +1,93 @@
+<!doctype html><meta charset="utf-8"><title>One signal: a 6 s loop</title>
+<style>html,body{margin:0;background:#10202B}canvas{display:block;width:100vw;height:auto}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Our own sample for motion-proof (MIT). One amber shape, six jobs, nothing fades and nothing cuts.
+// Story: a drop lands -> the impact splits it into sound bars -> the bars topple into lines of a page
+//        -> the page is pinched into a map pin -> the pin stabs the ground -> the recoil throws the drop back up.
+const DUR = 6, FPS = 60, W = 1920, H = 1080;
+const T = { fall: 0, land: .55, split: .68, topple: 2.1, pinch: 3.45, stab: 4.35, recoil: 4.85, end: 6 }; // the only clock
+const INK = '#10202B', AMBER = '#F2A33A', SHADE = '#C97B1C', FLOOR = 800, CX = W / 2, N = 7;
+const FAULT = new URLSearchParams(location.search).get('fault') || '';   // breaks one thing on purpose, for selftest.py
+const c = document.getElementById('c'), g = c.getContext('2d', { willReadFrequently: true });
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+// Closed-form spring from 0 to 1: damping z, frequency f (Hz). A function of time, so any frame can be drawn first.
+const spring = (t, z, f) => {
+  if (t <= 0) return 0;
+  const w = 2 * Math.PI * f, d = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t));
+};
+const R = 92, TOP = 250;
+function pill(x, y, w, h, r, rot = 0) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.beginPath();
+  g.roundRect(-w / 2, -h / 2, w, h, Math.min(r, w / 2, h / 2)); g.fill(); g.restore();
+}
+function shadow(x, w, lift) {
+  g.fillStyle = '#0B1820'; g.beginPath();
+  g.ellipse(x, FLOOR + 16, Math.max(8, w * (1 - .45 * lift)), 13 * (1 - .5 * lift), 0, 0, 7); g.fill();
+}
+function drop(y, s) {                       // squash keeps the area: width = 1 / height
+  shadow(CX, R / s, clamp((FLOOR - y) / 600));
+  g.fillStyle = AMBER; g.beginPath(); g.ellipse(CX, y, R / s, R * s, 0, 0, 7); g.fill();
+}
+const dropY = t => {                        // up from the recoil, over the top, down to the landing: one parabola
+  const u = t >= T.recoil ? t - T.recoil : t + DUR - T.recoil, len = DUR - T.recoil + T.land, k = u / len;
+  return mix(FLOOR - R, TOP, 4 * k * (1 - k));
+};
+function bars(t) {                          // sound bars, then lines of a page: the same seven pieces
+  const s = t - T.split;
+  shadow(CX, mix(mix(R / .62, 420, ease(s / .3)), 130, ease((t - T.pinch - .1) / .5)), clamp(ease((t - T.pinch) / .6)));
+  for (let i = 0; i < N; i++) {
+    const o = i - (N - 1) / 2, a = spring(s - Math.abs(o) * .035, .5, 2.6);
+    const talk = ease((s - .25) / .3) * (1 - ease((t - T.topple + .12) / .2));
+    // Start as slices of the squashed drop, so the split has no jump: half-width R / .62, half-height R * .62.
+    const cut = R * 1.24 * Math.sqrt(1 - (o * 38 * .62 / R) ** 2);
+    const h0 = mix(cut, 210 + 120 * Math.cos(o * .9), a) + talk * 85 * Math.sin(t * 13 + i * 1.9);
+    const b = spring(t - T.topple - i * .04, .78, 2.1), p = ease((t - T.pinch - Math.abs(o) * .03) / .5);
+    const len = i === N - 1 ? 300 : i === 0 ? 420 : 560;
+    let x = mix(CX + o * mix(38, 104, a), CX - (560 - len) / 2, b), y = mix(mix(FLOOR - R * .62, FLOOR - h0 / 2, clamp(a)), 300 + i * 70, b);
+    let L = mix(h0, len, b), th = mix(mix(56, 66, a), 40, b);
+    x = mix(x, CX, p); y = mix(y, 430 + o * 24, p); L = mix(L, 2 * Math.sqrt(100 * 100 - (o * 24) ** 2), p); th = mix(th, 50, p);
+    g.fillStyle = i % 2 && p < .5 && b > .5 ? SHADE : AMBER;
+    pill(x, y, L, th, 400, Math.PI / 2 * (1 - b));
+  }
+  const core = 100 * ease((t - T.pinch - .22) / .4);   // the pinched lines close into the pin's head
+  if (core > 1) { g.fillStyle = AMBER; g.beginPath(); g.arc(CX, 430, core, 0, 7); g.fill(); }
+}
+function pin(t) {
+  const k = ease((t - T.pinch - .5) / .3), s = clamp((t - T.stab) / .17), hit = t - T.stab - .17;
+  const up = 60 * Math.sin(Math.PI * clamp((t - T.stab + .3) / .3)) * (t < T.stab ? 1 : 0);
+  const tail = mix(0, 235, k) * (1 - ease((t - T.recoil + .2) / .2));
+  const y = mix(430 - up, FLOOR - 235, s * s) + (hit > 0 ? ease((t - T.recoil + .2) / .2) * (235 - R) : 0);
+  const q = hit > 0 ? 1 - .16 * Math.exp(-9 * hit) * Math.cos(34 * hit) : 1;
+  shadow(CX, mix(130, 60, s), 1 - s);
+  g.fillStyle = AMBER; g.beginPath(); g.ellipse(CX, y, (R + 8 * (1 - s)) / q, (R + 8 * (1 - s)) * q, 0, 0, 7); g.fill();
+  if (tail > 1) {                            // the tail leaves the head along its tangent, so there is no shoulder
+    const r = R + 8 * (1 - s), k2 = Math.min(1, tail / 200);
+    g.beginPath(); g.moveTo(CX - r * .93, y + r * .37); g.quadraticCurveTo(CX - r * .93 + 38 * k2, y + r * .37 + 95 * k2, CX, y + tail);
+    g.quadraticCurveTo(CX + r * .93 - 38 * k2, y + r * .37 + 95 * k2, CX + r * .93, y + r * .37); g.fill();
+  }
+  const eye = 34 * k * (1 - ease((t - T.recoil + .2) / .2));
+  if (eye > .5) { g.fillStyle = INK; g.beginPath(); g.arc(CX, y, eye, 0, 7); g.fill(); }
+}
+window.renderAt = t => {
+  t = ((t % DUR) + DUR) % DUR;
+  if (FAULT === 'freeze' && t > 2.6 && t < 3.3) t = 2.6;
+  if (FAULT !== 'leak') g.reset();          // every frame starts from a clean canvas state
+  g.fillStyle = INK; g.fillRect(0, 0, W, H);
+  if (FAULT === 'margin') g.translate(0, -190);
+  if (FAULT === 'leak' && t > 3) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .93; }
+  if (FAULT === 'pop' && Math.abs(t - 1.5) < .004) g.translate(140, 0);
+  if (FAULT === 'empty' && t < .05) return;
+  if (FAULT === 'seam') g.translate(t * 30, 0);
+  if (t < T.land || t >= T.recoil) drop(dropY(t), 1 + .1 * Math.sin(Math.PI * clamp(t < T.land ? t / T.land : (t - T.recoil) / .4)));
+  else if (t < T.split) { const k = Math.sin(Math.PI / 2 * clamp((t - T.land) / (T.split - T.land))); const s = 1 - .38 * k; drop(FLOOR - R * s, s); }
+  else if (t < T.pinch + .62) bars(t);
+  else pin(t);
+};
+window.DUR = DUR; window.FPS = FPS; window.ready = true;
+const live = () => { renderAt(performance.now() / 1000); requestAnimationFrame(live); };
+if (!location.search.includes('still')) live();
+</script>
