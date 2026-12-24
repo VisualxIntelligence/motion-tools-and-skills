@@ -136,6 +136,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`headless-render/`](tools/headless-render/NOTES.md): review sheets, frame strips, tracked crops and parallel rendering for any time-pure page; GPU probe for headless Chrome.
 - [`lemo-core/`](tools/lemo-core/NOTES.md): parallel video render, reading-time check, loudness master with grain, procedural SFX, TTS with a Whisper check, three.js post and CRT passes.
 - [`sync-check/`](tools/sync-check/NOTES.md): sound against picture in a rendered MP4 (off-beat hits, startling jumps).
+- [`motion-proof/`](tools/motion-proof/NOTES.md): **new.** Prove a code film's motion with numbers (freezes, pops, empty frames, edge distance, loop seam, frames that depend on the one before), then a contact sheet and MP4; with a sample loop and a self-test. Our own, tested.
 - [`film-analysis/`](tools/film-analysis/NOTES.md): turn a reference film into cuts, a beat grid and motion heatmaps, and test a finished film for slide-deck feel and empty frames.
 - [`yt-dlp/`](tools/yt-dlp/NOTES.md): Fetch reference films and subtitles for the analysis tools, with the study-not-reuse rules.
 - [`awwwards-mcp/`](tools/awwwards-mcp/NOTES.md): award-winning web references, and motion measurement of any page (motion DNA, scroll and hover census, motion-through recordings, GSAP stubs). Install notes only; the server installs from npm.
@@ -237,6 +238,7 @@ Beat detection, cut detection, green-screen keying, SFX mixing and a synth score
 **Motion craft**
 
 - [`guides/`](docs/README.md): motion fundamentals (iart.ai), field rules for code films (Howseen), effect recipes, news-insert rules, motion tokens, Disney principles in frames.
+- [`guides/opus-5-6-motion/`](docs/guides/opus-5-6-motion/NOTES.md): **new.** Making films with Opus 5.6: a brief as eight decisions with a tested example, proof before opinion, where to spend effort, and notes that name a time and a number.
 - [`guides/emil-kowalski/`](docs/guides/emil-kowalski/NOTES.md): Emil Kowalski's choreography rules (what leads, what follows, what stays still), a build-in-order animation guide with exact curves, and a glossary that names any motion effect for a prompt.
 - [`guides/reelforge-grammar/`](docs/guides/reelforge-grammar/NOTES.md): 101 After Effects-style techniques as seek-safe GSAP, 31 verified HyperFrames fragments, and a routing table from scene intent, intensity and mood (English guide to Korean sources).
 - [`guides/huashu-motion/`](docs/guides/huashu-motion/NOTES.md): rhythm, the camera as a budget, storyboard laws, UI demo patterns, mix ratios and render traps (English guide to Chinese sources).
@@ -311,13 +313,14 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 27 | 20 Dec | Bob (a headless 3D modeller and path tracer for agents, with its skill, MCP server, Blender importer and examples); Freefall (a voice and screen agent) went to the sibling agentic repo as notes |
 | 28 | 22 Dec | HeyGen's five in-house HyperFrames skills for cuts between scenes, with a script that measures them; Blender MCP notes updated (now GPL-3.0, new paid tools); Rapier soft bodies and three.js's docs for agents; MMAudio, LYGIA and Theatre.js reviewed and not added; Playwright's CLI went to the sibling agentic repo |
 | 29 | 23 Dec | NVIDIA's nano-code2video skill (cheaper code films); motion-kit updated to 1.3 with seven new studies, tested; a cue clock for swapping music, with our converter; a fast stills script and a phone-readability rule for video-shotcraft; notes for OpenTV and Google's GNM. The list's eight older repos had all been surveyed on 1 December and were rechecked; nano-coding and nanolize went to the sibling agentic repo |
+| 30 | 25 Dec | From an X article on Opus 5.6 (no repos in it): `motion-proof`, our own tested motion checker with a sample loop, and a guide to directing films with Opus 5.6; the effort, API and prompting part went to the sibling agentic repo |
 
 ## Licences
 
 **Our own writing** is [MIT](LICENSE) © 2026 Ahmed Albadri:
 
 - This README, every `README.md` and `NOTES.md`, `SOURCES.md`, `docs/techniques.md`, `docs/reference-only.md` and `prompts/video-prompts/yihui-prompt-index.md`.
-- The `NOTES.md`-only folders in `tools/`, everything in `tools/mesh-pipeline/` and everything in `engineering/`.
+- The `NOTES.md`-only folders in `tools/`, everything in `tools/mesh-pipeline/` and `tools/motion-proof/`, and everything in `engineering/`.
 - Scripts we added to copied folders:
   - `starters/dioramas/scripts/render-video.mjs` and `starters/dioramas/scripts/capture/virtual-time.js`
   - `skills/video-shotcraft/assets/scripts/build-card-index.py`
