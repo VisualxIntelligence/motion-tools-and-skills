@@ -26,6 +26,7 @@ node render.mjs timeline && node render.mjs stills && node render.mjs film
 | Guide | What it covers |
 |---|---|
 | [`guides/aec-ai-workflows/`](guides/aec-ai-workflows/NOTES.md) | Chiang Ning's nine AEC visualisation workflows: build film, prompt to BIM, building by prompt, timber gridshell, live structure check, model to cinematic film, photo to model, phone clip to model, showcase reel. They are summarised in our words and linked, not copied ("All Rights Reserved"). Also the official and community MCP servers for Revit and Archicad, and the safety line for structural tools |
+| [`guides/blendergis/`](guides/blendergis/NOTES.md) | BlenderGIS: the real streets, neighbouring buildings and terrain round a site, in Blender at true scale; which map sources may appear in a film and which may not. Not tested here |
 
 ## Elsewhere in the repo
 
@@ -34,5 +35,9 @@ node render.mjs timeline && node render.mjs stills && node render.mjs film
 - [`../skills/teardown/`](../skills/teardown/NOTES.md): a real machine (a lift drive, a louvre linkage, a crane) as a 3D simulator you can take apart, with a film and score.
 - [`../tools/blender-mcp/`](../tools/blender-mcp/NOTES.md): Claude in a live Blender, the open-source route to "building by prompt".
 - [`../tools/mesh-pipeline/`](../tools/mesh-pipeline/NOTES.md): code-CAD props, mesh cleanup and LODs for heavy models.
+- [`../tools/camera-shake/`](../tools/camera-shake/NOTES.md): recorded handheld movement for site walk-rounds.
+- [`../tools/mpfb/`](../tools/mpfb/NOTES.md): site crews, guests and passers-by for scale and life.
+- [`../tools/infinigen/`](../tools/infinigen/NOTES.md): rooms and furniture made by rules, for interiors seen in passing.
+- [`../tools/usd-check/`](../tools/usd-check/NOTES.md): units, size and lens checked before a model goes to Unreal.
 - [`../docs/guides/blender-3d-toolchain/`](../docs/guides/blender-3d-toolchain/NOTES.md): Building Tools (a Blender add-on for quick buildings) and the rest of the 3D toolchain.
 - [`../skills/3d-product/`](../skills/3d-product/NOTES.md): measured gates and product-film craft that transfer to architectural films.

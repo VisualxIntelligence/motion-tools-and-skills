@@ -14,7 +14,7 @@ Google's **3D model of people as numbers**: change a few sliders and get a new h
 
 - **Anonymous people in 3D explainers**: crowds, passengers, workers, a medical or ergonomic figure, with no licence to clear and nobody recognisable.
 - **Face capture from a phone video** for an original character, which nothing else here does. Body motion is a separate job: see [`../mixamo-retarget/`](../mixamo-retarget/NOTES.md).
-- **Not for finished, photoreal people.** You get a bare mesh: no hair, clothes or skin texture. MetaHuman in Unreal is far ahead for that.
+- **Not for finished, photoreal people.** You get a bare mesh: no hair, clothes or skin texture. MetaHuman in Unreal is far ahead for that, and [`../mpfb/`](../mpfb/NOTES.md) makes dressed, rigged people for the middle distance.
 - **Not for body motion.** GNM Body has no video-to-motion tool yet, and no trained correction for bent joints, so hard poses will look rubbery.
 
 **Newsroom rule:** don't fit it to a real person's face and then animate it. Use sampled, invented identities, and label the result as an illustration.

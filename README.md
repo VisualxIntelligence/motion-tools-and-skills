@@ -128,6 +128,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - Throughput, utilisation and the bottleneck all come from the simulation; add a machine and the bottleneck moves.
   - Records frame by frame to MP4 with scheduled camera moves.
 - [`guides/aec-ai-workflows/`](engineering/guides/aec-ai-workflows/NOTES.md): nine AEC visualisation workflows (Chiang Ning's pack, linked not copied), the Revit and Archicad MCP servers, and the safety line for structural tools.
+- [`guides/blendergis/`](engineering/guides/blendergis/NOTES.md): **new.** The real streets, buildings and terrain round a site in Blender, and which map sources may appear in a film.
 
 ## [`tools/`](tools/README.md) — render, check, edit and finish
 
@@ -174,7 +175,12 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
   - Tripo text/image → GLB, and a build123d code-CAD prop.
   - PyMeshLab cleanup, xatlas UVs and meshoptimizer LOD chains.
 - [`mixamo-retarget/`](tools/mixamo-retarget/NOTES.md): human joints → animated Mixamo character GLB, in numpy, without Blender.
-- [`gnm/`](tools/gnm/NOTES.md): **new.** Google's 3D heads and bodies made from sliders, and face motion from an ordinary video; for commercial use. Notes only.
+- [`gnm/`](tools/gnm/NOTES.md): Google's 3D heads and bodies made from sliders, and face motion from an ordinary video; for commercial use. Notes only.
+- [`mpfb/`](tools/mpfb/NOTES.md): **new.** People with skeletons, hair and clothes from a short list, through MakeHuman's Blender add-on: site crews, guests and crowds for Blender and Unreal.
+- [`freemocap/`](tools/freemocap/NOTES.md): **new.** Motion capture from two or more webcams, to FBX or BVH, free for commercial work. Notes only.
+- [`camera-shake/`](tools/camera-shake/NOTES.md): **new.** Nine recorded camera shakes for a clean move in Blender, three.js, flat HTML and Unreal.
+- [`usd-check/`](tools/usd-check/NOTES.md): **new.** Checks a USD file before a Blender-to-Unreal hand-off: missing files, units, frame rate, real lens, and whether it is still the same shot.
+- [`infinigen/`](tools/infinigen/NOTES.md): **new.** Rooms, furniture and materials built from rules, no asset library. Notes only.
 - [`tidewater-asset-pipeline/`](tools/tidewater-asset-pipeline/NOTES.md): CC0 sound sourcing and −23 LUFS normalisation; Blender batch retargeting to GLB and decimation.
 - [`photo-parallax/`](tools/photo-parallax/NOTES.md): our own tested pipeline from one photo to a moving-camera shot, and a [generative-layers](tools/photo-parallax/generative-layers/NOTES.md) route for illustrations (an image model redraws the picture as layers; cards with micro-motion and particles; never for news photos).
   - Depth from Depth Anything, Depth Pro 2 or an import; panoptic layers; background fill (OpenCV or SDXL).
@@ -314,13 +320,14 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 28 | 22 Dec | HeyGen's five in-house HyperFrames skills for cuts between scenes, with a script that measures them; Blender MCP notes updated (now GPL-3.0, new paid tools); Rapier soft bodies and three.js's docs for agents; MMAudio, LYGIA and Theatre.js reviewed and not added; Playwright's CLI went to the sibling agentic repo |
 | 29 | 23 Dec | NVIDIA's nano-code2video skill (cheaper code films); motion-kit updated to 1.3 with seven new studies, tested; a cue clock for swapping music, with our converter; a fast stills script and a phone-readability rule for video-shotcraft; notes for OpenTV and Google's GNM. The list's eight older repos had all been surveyed on 1 December and were rechecked; nano-coding and nanolize went to the sibling agentic repo |
 | 30 | 25 Dec | From an X article on Opus 5.6 (no repos in it): `motion-proof`, our own tested motion checker with a sample loop, and a guide to directing films with Opus 5.6; the effort, API and prompting part went to the sibling agentic repo |
+| 31 | 27 Dec | From a 12-repo "film crew" list: nine recorded camera shakes with our own players, a USD hand-off checker, a people maker on top of MPFB; notes for Infinigen, FreeMoCap and BlenderGIS; a security fix to our copy of HyperFrames' `seam-gate`. MoGe, SAM 3D and Gaffer reviewed and not added |
 
 ## Licences
 
 **Our own writing** is [MIT](LICENSE) © 2026 Ahmed Albadri:
 
 - This README, every `README.md` and `NOTES.md`, `SOURCES.md`, `docs/techniques.md`, `docs/reference-only.md` and `prompts/video-prompts/yihui-prompt-index.md`.
-- The `NOTES.md`-only folders in `tools/`, everything in `tools/mesh-pipeline/` and `tools/motion-proof/`, and everything in `engineering/`.
+- The `NOTES.md`-only folders in `tools/`, everything in `tools/mesh-pipeline/`, `tools/motion-proof/`, `tools/usd-check/` and `tools/mpfb/`, the code (not the data) in `tools/camera-shake/`, and everything in `engineering/`.
 - Scripts we added to copied folders:
   - `starters/dioramas/scripts/render-video.mjs` and `starters/dioramas/scripts/capture/virtual-time.js`
   - `skills/video-shotcraft/assets/scripts/build-card-index.py`
@@ -350,7 +357,7 @@ English translations of copied material stay under that material's upstream lice
 | Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`), hyperframes-seams (© 2026 HeyGen, Inc.), nano-code2video (© 2026 NVIDIA CORPORATION & AFFILIATES) |
 | Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |
 | Public domain (Unlicense) | The auto-editor skills |
-| CC0 | The motion-token files |
+| CC0 | The motion-token files; the shake recordings in `tools/camera-shake/` (from EatTheFuture/camera_shakify) |
 | CC BY 4.0 | The athemeroy research and the adapted case list |
 
 Third-party assets fetched by these tools at install or render time (fonts, sample libraries, models) keep their own licences.

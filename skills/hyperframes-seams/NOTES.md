@@ -1,6 +1,6 @@
 # hyperframes-seams — notes
 
-**Source:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `83e7082` (22 Dec 2026), `.claude/skills/`. Apache-2.0, © 2026 HeyGen, Inc. ([LICENSE](LICENSE)). Read 22 December 2026.
+**Source:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `d37b3e2` (27 Dec 2026), `.claude/skills/`. Apache-2.0, © 2026 HeyGen, Inc. ([LICENSE](LICENSE)). First read 22 December 2026 at `83e7082`, updated 27 December 2026.
 
 Five skills HeyGen's team uses for its own HyperFrames films. They are marked `internal: true`, so the normal HyperFrames skill install leaves them out. That is why they are copied here, while the published skills are only [linked](../../tools/hyperframes-skills/NOTES.md).
 
@@ -32,6 +32,8 @@ node <skills>/motion-doctrine/scripts/seam-stamp.mjs --ledger ledger.json --writ
 node <skills>/motion-doctrine/scripts/seam-gate.mjs verify --ledger ledger.json --project .
 ```
 
+**Security fix, 27 December 2026.** `seam-gate.mjs` now makes the preview server prove it is yours before sending it your Studio key (upstream `39d059e7`). The version we had before sent the key to whatever answered on that address. If you copied this folder anywhere before today, copy it again. "Is not a preview you started" means another program holds the port: use another port.
+
 **On Windows (from reading the code):**
 
 - `seam-gate.mjs` only looks for Chrome in macOS and Puppeteer cache paths that have no `.exe`. Set `CHROME_PATH` to `chrome.exe`.
@@ -48,10 +50,12 @@ node <skills>/motion-doctrine/scripts/seam-gate.mjs verify --ledger ledger.json 
   - "Do not reserve a caption band" clashes with straps, tickers and platform buttons. For broadcast and 9:16, keep title-safe and platform-safe areas.
 - **Blur values assume 1920 × 1080** (10 px for text, 18–20 px for a full-frame surface). Scale them for 4K.
 
-**Not tested here.** Both scripts pass a syntax check (`node --check`) and were read; neither was run, because installing the HyperFrames CLI was not permitted in this session. First test: a three-scene film with one deliberately mismatched cut, which the gate should fail.
+**Tested here (27 December 2026), the fix only.** Against a stand-in server that was not ours, with a made-up key, the old script sent the key and the new one refused and stopped.
+
+**Not tested here:** the scripts on a real film. Both pass a syntax check (`node --check`) and were read; the HyperFrames CLI was not installed. First test: a three-scene film with one deliberately mismatched cut, which the gate should fail.
 
 ## Changes from upstream
 
-- **Unchanged.** The five folders are exact copies.
+- **Unchanged.** The five folders are exact copies. Between the two commits only `motion-doctrine`'s `seam-gate.mjs` and `seam-gate.md` changed.
 - **Left out:** `changelog-video`, which is HeyGen's branded weekly video. It carries commercial fonts (TT Norms Pro, ABC Solar) and depends on a HeyGen voice.
 - **Dangling names.** `motion-doctrine` mentions `text-beat-economics` and `brand-faithful`; neither is in the upstream repo.
