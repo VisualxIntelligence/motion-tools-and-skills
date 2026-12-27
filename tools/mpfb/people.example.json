@@ -1,0 +1,8 @@
+{
+ "people": [
+  {"name": "guest_woman", "gender": "woman", "age": "adult", "height": 0.5, "weight": 0.45, "muscle": 0.5,
+   "skin": "young_caucasian_female.mhmat", "hair": "long01.mhclo", "clothes": ["female_casualsuit01.mhclo"]},
+  {"name": "crew", "count": 6, "vary": 0.15, "seed": 7, "gender": "man", "age": "adult", "height": 0.55, "weight": 0.5, "muscle": 0.6,
+   "clothes": ["male_casualsuit01.mhclo"], "rig": "mixamo"}
+ ]
+}

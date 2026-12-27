@@ -42,6 +42,7 @@ Sources that can feed it, if their licence suits the job:
 
 - A commercial mocap export (Rokoko, Move.ai, Xsens) resampled to those 24 joints.
 - MediaPipe Pose (Apache-2.0), via a small mapping layer: its 33 landmarks → the 24 SMPL joints. Pelvis is the hip midpoint, and the spine joints are interpolated.
+- [FreeMoCap](../freemocap/NOTES.md)'s MediaPipe output (webcams, no suit): the same 33 landmarks, but in millimetres and Z up, so divide by 1,000 and turn the axes first. It can also export FBX by itself.
 - GVHMR or similar research models, for internal previs only.
 
 ## Use
